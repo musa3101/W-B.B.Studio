@@ -131,8 +131,9 @@
       restoreIfPending();
     });
 
-    // Respaldo fiable en iOS: al salir de la portada, guardar el último scroll real conocido
+    // Quitar smooth antes de recargar/salir para que Safari restaure el scroll al instante sin saltar desde Inicio
     window.addEventListener('pagehide', () => {
+      document.documentElement.classList.remove('is-smooth-ready');
       try {
         const raw = sessionStorage.getItem(ORIGIN_KEY);
         const origin = raw ? JSON.parse(raw) : null;
@@ -144,6 +145,9 @@
     });
     window.addEventListener('load', () => {
       restoreIfPending();
+      setTimeout(() => {
+        document.documentElement.classList.add('is-smooth-ready');
+      }, 450);
     }, { once: true });
   }
 
