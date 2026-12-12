@@ -88,9 +88,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
   background-color: #0A0909;
+}
+
+html.is-smooth-ready {
+  scroll-behavior: smooth;
 }
 
 /* Overscroll nativo en negro carbono uniforme */
