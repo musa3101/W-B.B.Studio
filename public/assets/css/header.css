@@ -823,20 +823,16 @@
   z-index: 200;
   visibility: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, #03045E 0%, #03045E 42%, rgba(3, 4, 94, 0.62) 72%, rgba(3, 4, 94, 0) 100%);
-  transition:
-    visibility 0ms linear 520ms,
-    background-color 0ms linear 0ms;
+  background: transparent;
+  transition: visibility 0ms linear 520ms;
 }
 
 .p7-drawer.is-open,
 #p7-mobile-drawer.is-open {
   visibility: visible;
   pointer-events: auto;
-  background-color: #0A0909;
-  transition:
-    visibility 0ms linear 0ms,
-    background-color 180ms ease 180ms;
+  background: transparent;
+  transition: visibility 0ms linear 0ms;
 }
 
 /* Escalado editorial limpio para Tablet y Ordenador (>= 768px) */
