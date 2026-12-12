@@ -1,0 +1,907 @@
+/* ==========================================================================
+   SECCIÓN 05: CONTACTO (INFO + RESERVA) + ¿DÓNDE ESTAMOS? (MAPA) + FAQS (21st.dev BlurredStagger)
+   P7 Barber Master Studio · Mobile-First (320px -> 640px -> 900px -> 1280px)
+   ========================================================================== */
+
+:root {
+  --p7-emerald-950: #050403;
+  --p7-emerald-900: #0B0702;
+  --p7-emerald-800: #0A0909;
+  --p7-ink-900: #FFFFFF;
+  --p7-ink-muted: #9D9B95;
+  --p7-ink-soft: rgba(157, 155, 149, 0.65);
+  --p7-cream-100: #141313;
+  --p7-cream-200: #1C1B1A;
+  --p7-gold-300: #C3B9A0;
+  --p7-gold-500: #AC986C;
+  --p7-gold-text: #C3B9A0;
+  --p7-hairline: rgba(255, 255, 255, 0.1);
+  --faq-accent: #AC986C;
+}
+
+/* --------------------------------------------------------------------------
+   1. SECCIÓN 4 — CONTACTO (#contacto · Banda Full-Bleed Crema #EAE4D7)
+   -------------------------------------------------------------------------- */
+#contacto.contacto-v2,
+.contacto-v2 {
+  position: relative;
+  z-index: 1;
+  background-color: #EAE4D7;
+  color: #0A0909;
+  padding-block: clamp(40px, 6vw, 84px);
+  padding-inline: clamp(16px, 4vw, 44px);
+  overflow-x: clip;
+}
+
+.contacto-shell {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.contacto-block-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.contacto-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contacto-sub-kicker {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5C4B2B;
+}
+
+.contacto-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #0A0909;
+  text-wrap: balance;
+}
+
+.info-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.06;
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 32px);
+  align-items: stretch;
+}
+
+#reserva {
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 900px) {
+  .contacto-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+}
+
+/* Bloque 1: Información del local + Horario (Tarjeta Arena / Champagne cálido) */
+.contacto-info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(26px, 4vw, 34px);
+  padding: clamp(26px, 4.5vw, 38px) clamp(22px, 4vw, 34px);
+  border-radius: 16px;
+  background: linear-gradient(165deg, #E4DCC9 0%, #DAD0BA 100%);
+  border: 1px solid rgba(10, 9, 9, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 28px -16px rgba(10, 9, 9, 0.22);
+  color: #0A0909;
+}
+
+.contacto-info-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.contacto-info-card .info-hours-label {
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5C4B2B;
+}
+
+.local-directory {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .local-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+  }
+}
+
+.dir-item,
+.dir-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(10, 9, 9, 0.11);
+}
+
+@media (min-width: 640px) {
+  .dir-item:nth-last-child(-n+2) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .dir-item:last-child {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    border-top: 1px solid rgba(10, 9, 9, 0.11);
+  }
+
+  .dir-item:last-child .dir-value {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+@media (max-width: 639px) {
+  .dir-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.dir-label {
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5C4B2B;
+}
+
+.dir-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.6vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: #0A0909;
+  overflow-wrap: anywhere;
+}
+
+.dir-value--display {
+  font-size: clamp(1.125rem, 4.2vw, 1.3rem);
+  font-weight: 700;
+}
+
+.dir-value a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+  color: #0A0909;
+  text-decoration: none;
+  transition: color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dir-value a:hover {
+    color: #C1091E;
+  }
+}
+
+.dir-value a:active {
+  transform: scale(0.98);
+}
+
+/* Horario editorial limpio sin cuadritos */
+.contacto-info-card .info-hours-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(10, 9, 9, 0.14);
+}
+
+.contacto-info-card .local-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(10, 9, 9, 0.16);
+}
+
+.hours-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hours-day {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgba(10, 9, 9, 0.72);
+}
+
+.hours-time {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0A0909;
+  line-height: 1.2;
+}
+
+.hours-row--closed .hours-time {
+  font-family: var(--font-accent);
+  color: #C1091E;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+}
+
+/* Bloque 2: Reserva (Mini-sección Cita previa + Panel Carbono #0A0909) */
+.reserva-section-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 84px;
+}
+
+.reserva-section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #0A0909;
+}
+
+.reserva-panel {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(32px, 5.5vw, 44px);
+  padding: clamp(34px, 5.5vw, 48px) clamp(22px, 4.2vw, 38px);
+  border-radius: 16px;
+  background-color: #0A0909;
+  color: #FFFFFF;
+  border: 1px solid rgba(195, 185, 160, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 2px 6px rgba(10, 9, 9, 0.18),
+    0 20px 44px -16px rgba(10, 9, 9, 0.36);
+}
+
+/* Ilustración Barbero (Blanco crema + sombreado en Oro) centrada en la zona derecha */
+.reserva-barber-art {
+  position: absolute;
+  top: clamp(44px, 8vw, 56px);
+  right: clamp(10px, 2.2vw, 24px);
+  z-index: 0;
+  width: clamp(110px, 26vw, 152px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.reserva-top,
+.reserva-actions,
+.reserva-proof {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .reserva-panel {
+    padding: 32px 20px;
+  }
+
+  .reserva-barber-art {
+    top: 48px;
+    right: 8px;
+    width: 108px;
+    opacity: 0.92;
+  }
+
+  .reserva-top {
+    padding-right: 112px;
+  }
+}
+
+@media (min-width: 641px) {
+  .reserva-top {
+    padding-right: 152px;
+  }
+}
+
+.reserva-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reserva-kicker {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p7-colombia-yellow);
+}
+
+.reserva-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+
+.reserva-desc {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--p7-bone);
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+.reserva-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 520px) and (max-width: 899px) {
+  .reserva-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.reserva-editorial-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #E30613;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #FFD100;
+  text-decoration: none;
+  transition: color 200ms ease, gap 200ms ease;
+}
+
+.reserva-editorial-cta svg {
+  color: #E30613;
+  transition: transform 200ms ease;
+}
+
+.reserva-editorial-cta:hover {
+  color: #FFE46B;
+  gap: 11px;
+}
+
+.reserva-editorial-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.reserva-proof--app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.reserva-app-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 3.8vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #FDFDFC;
+}
+
+.reserva-app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.78rem, 2.5vw, 0.84rem);
+  font-weight: 600;
+  color: #FFD100;
+  text-decoration: none;
+  transition: color 200ms ease, gap 200ms ease;
+}
+
+.reserva-app-link span {
+  text-decoration: underline;
+  text-decoration-color: #E30613;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.reserva-app-link svg {
+  color: #E30613;
+  transition: transform 200ms ease;
+}
+
+.reserva-app-link:hover {
+  color: #FFE46B;
+  gap: 9px;
+}
+
+.reserva-app-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Botón Booksy: Liquid Glass Amarillo Bandera de Colombia (#FCD116) — INTACTO */
+.reserva-actions .liquid-glass-btn--yellow {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 0.84rem;
+}
+.reserva-actions .liquid-glass-btn--yellow:hover {
+  color: #FFE46B;
+}
+
+.reserva-actions .liquid-glass-btn--yellow:focus-visible {
+  outline: 2px solid var(--p7-colombia-yellow);
+  outline-offset: 4px;
+}
+
+.reserva-actions .liquid-glass-btn--yellow .liquid-glass-surface {
+  background: transparent;
+  border: 1px solid rgba(var(--p7-colombia-yellow-rgb), 0.85);
+  box-shadow:
+    0 0 18px rgba(var(--p7-colombia-yellow-rgb), 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(var(--p7-colombia-yellow-rgb), 0.50),
+    inset 3px 3px 0.5px -3px rgba(255, 255, 255, 0.78),
+    inset -3px -3px 0.5px -3px rgba(255, 255, 255, 0.62),
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.45),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.45);
+}
+
+.reserva-actions .liquid-glass-btn--yellow:hover .liquid-glass-surface {
+  background: rgba(var(--p7-colombia-yellow-rgb), 0.10);
+  border-color: var(--p7-colombia-yellow);
+  box-shadow:
+    0 0 28px rgba(var(--p7-colombia-yellow-rgb), 0.78),
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1.5px rgba(var(--p7-colombia-yellow-rgb), 0.92),
+    inset 3px 3px 0.5px -3px rgba(255, 255, 255, 0.92),
+    inset -3px -3px 0.5px -3px rgba(255, 255, 255, 0.75);
+}
+
+.reserva-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--p7-bone);
+}
+
+.reserva-proof-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #FFFFFF;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.reserva-proof-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--p7-colombia-yellow, #FCD116);
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.reserva-star {
+  display: inline-block;
+}
+
+@keyframes p7ReservaStarPop {
+  0% {
+    opacity: 0.14;
+    transform: scale(0.5);
+    filter: drop-shadow(0 0 0 rgba(252, 209, 22, 0));
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.26);
+    filter: drop-shadow(0 0 7px rgba(252, 209, 22, 0.72));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(252, 209, 22, 0));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reserva-proof-stars.is-stars-ready .reserva-star {
+    opacity: 0.14;
+    transform: scale(0.5);
+  }
+
+  .reserva-proof-stars.is-stars-visible .reserva-star {
+    animation: p7ReservaStarPop 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--star-i, 0) * 135ms) forwards;
+  }
+}
+
+.reserva-proof-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. BANDA INFERIOR CARBÓN EDITORIAL (#111112): ¿DÓNDE ESTAMOS? + FAQ (21st.dev)
+   -------------------------------------------------------------------------- */
+#donde-estamos.ubicacion-faq-band,
+.ubicacion-faq-band {
+  background-color: #111112;
+  color: #f5f3ee;
+  padding-block: clamp(56px, 8vw, 104px);
+  padding-inline: var(--gutter);
+}
+
+.ubicacion-faq-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(52px, 8vw, 84px);
+}
+
+/* Mini sección Mapa: centrado, con interrogación y mapa blanco limpio */
+.mapa-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.mapa-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+
+.mapa-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  height: clamp(300px, 42vw, 460px);
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 2px solid rgba(195, 185, 160, 0.4);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.mapa-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: none !important;
+  transition: opacity 280ms ease;
+}
+
+.mapa-frame-wrap:hover .mapa-iframe {
+  filter: none !important;
+  opacity: 0.98;
+}
+
+.mapa-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--p7-gold-300);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--p7-red, #C1091E);
+  padding-bottom: 3px;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.mapa-link:hover {
+  color: #FDFDFC;
+  border-bottom-color: #E0112A;
+}
+
+/* --------------------------------------------------------------------------
+   3. PREGUNTAS FRECUENTES (Adaptación 21st.dev · textRevealFAQs BlurredStagger)
+   -------------------------------------------------------------------------- */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 40px);
+  align-items: start;
+  width: 100%;
+  max-width: 840px;
+  margin-inline: auto;
+  padding-top: clamp(48px, 7vw, 72px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-intro-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.faq-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+
+.faq-description {
+  margin: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--p7-bone);
+  max-width: 48ch;
+}
+
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 250ms ease;
+}
+
+.faq-item:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(18px, 2.4vw, 24px);
+  padding-inline: 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #f5f3ee;
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.4;
+  outline: none;
+  transition: color 220ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq-trigger:hover {
+  color: var(--faq-accent);
+}
+
+.faq-trigger:focus-visible {
+  outline: 2px solid var(--faq-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: rgba(253, 253, 252, 0.85);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease;
+}
+
+.faq-trigger:hover .faq-chevron {
+  color: var(--faq-accent);
+}
+
+.faq-item[data-state="open"] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--faq-accent);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+  will-change: grid-template-rows, opacity;
+}
+
+.faq-item[data-state="open"] .faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-answer {
+  margin: 0;
+  padding-bottom: clamp(20px, 2.5vw, 26px);
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--p7-bone);
+  max-width: 65ch;
+  word-break: break-word;
+}
+
+/* Acción extra de WhatsApp dentro de la 6ª pregunta */
+.faq-extra-action {
+  margin-top: 12px;
+  padding-bottom: clamp(24px, 3vw, 32px);
+}
+
+.faq-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: rgba(229, 195, 120, 0.1);
+  border: 1px solid rgba(229, 195, 120, 0.35);
+  color: var(--faq-accent);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-chat-btn:hover {
+  background: var(--faq-accent);
+  color: #111112;
+  border-color: var(--faq-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(229, 195, 120, 0.25);
+}
+
+.faq-chat-btn:focus-visible {
+  outline: 2px solid var(--faq-accent);
+  outline-offset: 3px;
+}
+
+/* Animación BlurredStagger por caracteres */
+.blurred-stagger {
+  display: block;
+}
+
+.blurred-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.blurred-space {
+  display: inline;
+}
+
+.blurred-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(2px);
+  transition: none;
+}
+
+.faq-item[data-state="open"] .blurred-char {
+  animation: blurLetterIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--char-i, 0) * 11ms);
+}
+
+@keyframes blurLetterIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reserva-btn-booksy,
+  .mapa-iframe,
+  .faq-chevron,
+  .faq-panel {
+    transition: none !important;
+  }
+
+  .blurred-char {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

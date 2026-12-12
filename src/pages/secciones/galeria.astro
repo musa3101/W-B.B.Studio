@@ -1,0 +1,415 @@
+---
+---
+<!DOCTYPE html>
+<html lang="es" data-i18n-page="galeria">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Galería · Blessed Barber Studio</title>
+  <meta name="description" content="Galería completa de cortes y trabajos reales en Blessed Barber Studio, Palma de Mallorca." />
+  <meta name="theme-color" content="#03045E" />
+  <link rel="canonical" href="https://blessedstudio.pages.dev/secciones/galeria\" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Blessed Barber Studio" />
+  <meta property="og:title" content="Galería · Blessed Barber Studio" />
+  <meta property="og:description" content="Galería completa de cortes y trabajos reales en Blessed Barber Studio, Palma de Mallorca." />
+  <meta property="og:url" content="https://blessedstudio.pages.dev/secciones/galeria\" />
+  <meta property="og:image" content="https://blessedstudio.pages.dev/assets/img/opt/blessed/logo-blessed-og.png" />
+  <link rel="icon" type="image/x-icon" href="/assets/favicons/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png" />
+  <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/css/header.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/css/galeria.css?v=20261212a" />
+  <link rel="stylesheet" href="/assets/css/footer.css?v=20261212a" />
+  <style is:inline>
+    .gal-back-wrap {
+      display: flex;
+      justify-content: center;
+      padding: clamp(20px, 4vw, 36px) 16px clamp(36px, 6vw, 56px);
+      background: #0A0909;
+    }
+    .gal-back-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      padding: 6px 8px;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    .gal-back-text {
+      font-family: var(--font-display, "Fraunces", Georgia, serif);
+      font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      color: #FFD100;
+    }
+    .gal-back-arrow {
+      display: block;
+      width: 100%;
+      height: 16px;
+      color: #E30613;
+      transition: transform 200ms ease;
+    }
+    .gal-back-link:hover .gal-back-arrow,
+    .gal-back-link:focus-visible .gal-back-arrow {
+      transform: translateX(-4px);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
+
+  <!-- 1. HEADER UNIFICADO BLESSED BARBER STUDIO -->
+  <header id="p7-header" class="p7-header" data-scrolled="true" data-always-scrolled="true">
+    <div class="p7-header-inner">
+      <a href="/#inicio" class="p7-brand" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+        <span class="p7-brand-crest">
+          <img
+            src="/assets/img/opt/blessed/logo-blessed-256w.webp"
+            alt="Logo Blessed Barber Studio"
+            data-i18n-attr="alt:a11y.logoAlt"
+            width="36"
+            height="36"
+            decoding="async"
+          />
+        </span>
+        <span class="p7-brand-text">
+          <span class="p7-brand-name">Blessed Barber Studio</span>
+        </span>
+      </a>
+
+      <div class="p7-header-actions">
+        <button
+          type="button"
+          id="p7-menu-toggle"
+          class="p7-menu-trigger"
+          aria-label="Abrir menú de navegación"
+          data-i18n-attr="aria-label:a11y.openMenu"
+          aria-controls="p7-mobile-drawer"
+          aria-expanded="false"
+        >
+          <svg class="p7-align-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+              <path d="M12 5h7M12 5h-7" />
+              <path d="M12 10h5M12 10h-5" />
+              <path d="M12 15h9M12 15h-9" />
+              <path d="M12 20h7M12 20h-7" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL PANTALLA COMPLETA -->
+  <div id="p7-mobile-drawer" class="p7-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de navegación" data-i18n-attr="aria-label:a11y.menuDialog">
+    <div class="p7-drawer-backdrop" aria-hidden="true"></div>
+    <div class="p7-drawer-sheet">
+      <div class="p7-drawer-top">
+        <a href="/#inicio" class="p7-brand p7-drawer-brand" data-drawer-close>
+          <span class="p7-brand-crest">
+            <img src="/assets/img/opt/blessed/logo-blessed-256w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" width="32" height="32" decoding="async" />
+          </span>
+          <span class="p7-brand-name">Blessed Barber Studio</span>
+        </a>
+              <button
+        type="button"
+        id="p7-menu-close"
+        class="p7-sm-close"
+        aria-label="Cerrar menú de navegación"
+        data-i18n-attr="aria-label:a11y.closeMenu"
+      >
+        <svg class="p7-x" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" pathLength="1"/>
+          <path d="m6 6 12 12" pathLength="1"/>
+        </svg>
+      </button>
+      </div>
+      <nav class="p7-drawer-nav" aria-label="Navegación móvil" data-i18n-attr="aria-label:a11y.navMobile">
+              <ul class="p7-drawer-list">
+        <li class="p7-drawer-item" style="--stagger: 0;">
+          <a href="/#sobre-nosotros" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.about">Sobre nosotros</span>
+            <span class="p7-drawer-num" aria-hidden="true">1</span>
+          </a>
+          <a href="/secciones/equipo" class="p7-drawer-sub" data-drawer-close>
+            <span class="p7-drawer-sublabel" data-flip data-i18n="nav.team">Nuestro equipo</span>
+          </a>
+        </li>
+        <li class="p7-drawer-item" style="--stagger: 1;">
+          <a href="/#nuestro-trabajo" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.work">Nuestro trabajo</span>
+            <span class="p7-drawer-num" aria-hidden="true">2</span>
+          </a>
+          <a href="/secciones/precios" class="p7-drawer-sub" data-drawer-close>
+            <span class="p7-drawer-sublabel" data-flip data-i18n="nav.prices">Lista de precios</span>
+          </a>
+        </li>
+        <li class="p7-drawer-item" style="--stagger: 2;">
+          <a href="/#contacto" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.contact">Contacto</span>
+            <span class="p7-drawer-num" aria-hidden="true">3</span>
+          </a>
+          <a href="/#reserva" class="p7-drawer-sub" data-drawer-close>
+            <span class="p7-drawer-sublabel" data-flip data-i18n="nav.book">Reservar cita</span>
+          </a>
+        </li>
+        <li class="p7-drawer-item" style="--stagger: 3;">
+          <a href="/secciones/app" class="p7-drawer-link" data-drawer-close>
+            <span class="p7-drawer-label" data-i18n="nav.app">Descarga nuestra app</span>
+            <span class="p7-drawer-num" aria-hidden="true">4</span>
+          </a>
+        </li>
+      </ul>
+      </nav>
+      <div class="p7-drawer-foot">
+        <nav class="p7-sm-langs" aria-label="Selector de idioma" data-i18n-attr="aria-label:a11y.langSelector">
+          <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-label="Español" aria-current="true">ES</button>
+          <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+          <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+        </nav>
+        <a href="/#reserva" class="p7-drawer-cta" data-drawer-close><span data-i18n="nav.book">Reservar cita</span></a>
+        <div class="p7-drawer-meta">
+          <span>Carrer Miquel Marquès, 12 · Palma</span>
+          <span class="p7-drawer-rating"><span data-i18n="booking.proofScore">Reserva online</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURVED MENU (TABLET Y ORDENADOR >= 768px) -->
+  <div id="p7-curved-menu" class="p7-curved" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de navegación" data-i18n-attr="aria-label:a11y.menuDialog">
+    <div class="p7-curved-backdrop" data-curved-close aria-hidden="true"></div>
+    <aside class="p7-curved-panel">
+      <svg class="p7-curved-svg" aria-hidden="true" preserveAspectRatio="none"><path id="p7-curved-path" d=""></path></svg>
+      <div class="p7-curved-inner">
+        <div class="p7-curved-head">
+          <span class="p7-curved-kicker" data-i18n="nav.kicker">Navegación</span>
+          <button type="button" id="p7-curved-close" class="p7-menu-trigger p7-menu-trigger--dark" aria-label="Cerrar menú" data-i18n-attr="aria-label:a11y.closeMenuShort">
+            <svg class="p7-align-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+                <path d="M12 5h7M12 5h-7" />
+                <path d="M12 10h5M12 10h-5" />
+                <path d="M12 15h9M12 15h-9" />
+                <path d="M12 20h7M12 20h-7" />
+              </g>
+            </svg>
+          </button>
+        </div>
+        <nav class="p7-curved-nav" aria-label="Secciones principales" data-i18n-attr="aria-label:a11y.navSections">
+          <a href="/#inicio" class="p7-curved-link" data-curved-close><span class="p7-curved-index">1.</span><span class="p7-curved-text" data-split-text data-i18n="nav.home">Inicio</span></a>
+          <a href="/#sobre-nosotros" class="p7-curved-link" data-curved-close><span class="p7-curved-index">2.</span><span class="p7-curved-text" data-split-text data-i18n="nav.about">Sobre nosotros</span></a>
+          <a href="/#nuestro-trabajo" class="p7-curved-link" data-curved-close><span class="p7-curved-index">3.</span><span class="p7-curved-text" data-split-text data-i18n="nav.work">Nuestro trabajo</span></a>
+          <a href="/#contacto" class="p7-curved-link" data-curved-close><span class="p7-curved-index">4.</span><span class="p7-curved-text" data-split-text data-i18n="nav.contact">Contacto</span></a>
+        </nav>
+        <div class="p7-curved-foot">
+          <nav class="p7-sm-langs p7-curved-langs" aria-label="Selector de idioma" data-i18n-attr="aria-label:a11y.langSelector">
+            <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-label="Español" aria-current="true">ES</button>
+            <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+            <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+          </nav>
+          <a href="/#reserva" class="p7-curved-cta" data-curved-close><span data-i18n="nav.book">Reservar cita</span></a>
+          <p class="p7-curved-meta" data-i18n="nav.curvedMeta">Carrer Miquel Marquès, 12 · Palma · Reserva online</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CURVED MENU (TABLET Y ORDENADOR >= 768px) -->
+  <div id="p7-curved-menu" class="p7-curved" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú de navegación" data-i18n-attr="aria-label:a11y.menuDialog">
+    <div class="p7-curved-backdrop" data-curved-close aria-hidden="true"></div>
+    <aside class="p7-curved-panel">
+      <svg class="p7-curved-svg" aria-hidden="true" preserveAspectRatio="none"><path id="p7-curved-path" d=""></path></svg>
+      <div class="p7-curved-inner">
+        <div class="p7-curved-head">
+          <span class="p7-curved-kicker" data-i18n="nav.kicker">Navegación</span>
+          <button type="button" id="p7-curved-close" class="p7-menu-trigger p7-menu-trigger--dark" aria-label="Cerrar menú" data-i18n-attr="aria-label:a11y.closeMenuShort">
+            <svg class="p7-align-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+                <path d="M12 5h7M12 5h-7" />
+                <path d="M12 10h5M12 10h-5" />
+                <path d="M12 15h9M12 15h-9" />
+                <path d="M12 20h7M12 20h-7" />
+              </g>
+            </svg>
+          </button>
+        </div>
+        <nav class="p7-curved-nav" aria-label="Secciones principales" data-i18n-attr="aria-label:a11y.navSections">
+          <a href="/#inicio" class="p7-curved-link" data-curved-close><span class="p7-curved-index">1.</span><span class="p7-curved-text" data-split-text data-i18n="nav.home">Inicio</span></a>
+          <a href="/#sobre-nosotros" class="p7-curved-link" data-curved-close><span class="p7-curved-index">2.</span><span class="p7-curved-text" data-split-text data-i18n="nav.about">Sobre nosotros</span></a>
+          <a href="/#nuestro-trabajo" class="p7-curved-link" data-curved-close><span class="p7-curved-index">3.</span><span class="p7-curved-text" data-split-text data-i18n="nav.work">Nuestro trabajo</span></a>
+          <a href="/#contacto" class="p7-curved-link" data-curved-close><span class="p7-curved-index">4.</span><span class="p7-curved-text" data-split-text data-i18n="nav.contact">Contacto</span></a>
+        </nav>
+        <div class="p7-curved-foot">
+          <nav class="p7-sm-langs p7-curved-langs" aria-label="Selector de idioma" data-i18n-attr="aria-label:a11y.langSelector">
+            <button type="button" class="p7-sm-lang is-active" data-lang="es" aria-label="Español" aria-current="true">ES</button>
+            <span class="p7-sm-lang-sep" aria-hidden="true">·</span>
+            <button type="button" class="p7-sm-lang" data-lang="en" aria-label="English">EN</button>
+          </nav>
+          <a href="/#reserva" class="p7-curved-cta" data-curved-close><span data-i18n="nav.book">Reservar cita</span></a>
+          <p class="p7-curved-meta" data-i18n="nav.curvedMeta">Carrer Miquel Marquès, 12 · Palma · Reserva online</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 2. Galería 3 a pantalla completa: Staircase Carousel infinito (Fotos + Minivideoclips) -->
+  <main id="main-content">
+    <section
+      id="stc-root"
+      class="stc-root"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Galería completa de cortes de Blessed Barber Studio"
+      data-i18n-attr="aria-label:gallery.carouselAria"
+      tabindex="0"
+    >
+      <div class="stc-stage">
+        <div id="stc-strip" class="stc-strip"></div>
+        <div id="stc-titles" class="stc-titles" aria-hidden="true"></div>
+      </div>
+
+      <div class="stc-controls">
+        <button type="button" id="stc-prev" class="stc-btn" aria-label="Anterior" data-i18n-attr="aria-label:gallery.prevAria">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div id="stc-dots" class="stc-dots"></div>
+
+        <button type="button" id="stc-next" class="stc-btn" aria-label="Siguiente" data-i18n-attr="aria-label:gallery.nextAria">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="stc-sr" class="stc-sr" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <div class="gal-back-wrap">
+      <a href="/#nuestro-trabajo" class="gal-back-link" data-nav-back aria-label="Volver a Nuestro trabajo" data-i18n-attr="aria-label:nav.backToWorkAria">
+        <span class="gal-back-text" data-i18n="nav.back">Volver</span>
+        <svg class="gal-back-arrow" viewBox="0 0 64 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M62 8H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M11 2.5L3 8L11 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <!-- Separador fino Bandera de Colombia -->
+  <div class="colombia-divider" aria-hidden="true"></div>
+
+  <!-- 3. FOOTER UNIFICADO (Halftone Wordmark · 21st.dev) -->
+  <footer id="p7-halftone-footer" class="hwf-root" data-wordmark="B.B.Studio" aria-label="Pie de página" data-i18n-attr="aria-label:a11y.footer">
+    <canvas id="p7-halftone-canvas" aria-hidden="true"></canvas>
+    <span class="hwf-sr">Blessed Barber Studio</span>
+
+    <div class="hwf-top">
+      <div class="hwf-brand">
+        <a href="/#inicio" class="hwf-logo-link" aria-label="Blessed Barber Studio — Inicio" data-i18n-attr="aria-label:a11y.brandHome">
+          <img src="/assets/img/opt/blessed/logo-blessed-512w.webp" alt="Logo Blessed Barber Studio" data-i18n-attr="alt:a11y.logoAlt" class="hwf-logo-img" width="124" height="124" loading="lazy" decoding="async" />
+        </a>
+      <p class="hwf-slogan" data-i18n="footer.slogan">Pasión por el oficio. Respeto por el detalle en cada corte.</p>
+      </div>
+
+      <nav class="hwf-col" aria-label="Navegación" data-i18n-attr="aria-label:footer.navTitle">
+        <h3 data-i18n="footer.navTitle">Navegación</h3>
+        <ul>
+          <li><a href="/#inicio" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="/#sobre-nosotros" data-i18n="nav.about">Sobre nosotros</a></li>
+          <li><a href="/#nuestro-trabajo" data-i18n="nav.work">Nuestro trabajo</a></li>
+          <li><a href="/#contacto" data-i18n="nav.contact">Contacto</a></li>
+          <li><a href="/secciones/reservar" data-i18n="footer.book">Reservar</a></li>
+          <li><a href="/secciones/app" class="hwf-app-link" data-i18n="footer.app">Blessed App</a></li>
+        </ul>
+      </nav>
+
+      <nav class="hwf-col hwf-col--legal" aria-label="Legal" data-i18n-attr="aria-label:footer.legalTitle">
+        <h3 data-i18n="footer.legalTitle">Legal</h3>
+        <ul>
+          <li><a href="/secciones/aviso-legal" data-i18n="footer.legalNotice">Aviso legal</a></li>
+          <li><a href="/secciones/privacidad" data-i18n="footer.privacy">Privacidad</a></li>
+          <li><a href="/secciones/cookies" data-i18n="footer.cookies">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="hwf-credits">
+      <span class="hwf-credit-text">by <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer" class="hwf-credit-link"><strong>Mynext</strong></a></span>
+    </div>
+
+    <div class="hwf-rule">
+      <div class="hwf-rule-inner">
+        <button type="button" id="p7-back-to-top" class="hwf-up" data-i18n="footer.backToTop">Volver arriba ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal Flotante Sin Caja -->
+  <dialog id="gal-dialog" class="gal-dialog" aria-labelledby="gal-dialog-title">
+    <div class="gal-dialog-inner">
+      <button type="button" id="gal-dialog-close" class="gal-dialog-close" aria-label="Cerrar vista ampliada" data-i18n-attr="aria-label:a11y.closeLightbox">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="gal-dialog-media" class="gal-dialog-media"></div>
+      <div class="gal-dialog-foot">
+        <h2 id="gal-dialog-title" class="gal-dialog-title"></h2>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Legal (<dialog> nativo) -->
+  <dialog id="legal-dialog" closedby="any" aria-labelledby="legal-title">
+    <div class="dialog-head">
+      <h2 id="legal-title" class="dialog-title" data-i18n="legalDialog.title">Información Legal</h2>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Cerrar aviso legal" data-i18n-attr="aria-label:a11y.closeLegal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="legal-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Filtro SVG de refracción para el botón Liquid Glass -->
+  <svg class="liquid-glass-svg" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence" />
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+        <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+      </filter>
+    </defs>
+  </svg>
+
+  <script is:inline defer src="/assets/js/i18n/es.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/i18n/en.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/i18n/de.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/i18n/engine.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/nav-memory.js?v=20261212astro3"></script>
+  <script is:inline defer src="/assets/js/header.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/footer.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/site.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/galeria3-data.js?v=20261212a"></script>
+  <script is:inline defer src="/assets/js/galeria.js?v=20261212a"></script>
+</body>
+</html>

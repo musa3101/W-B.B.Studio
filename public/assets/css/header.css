@@ -1,0 +1,1336 @@
+/* ==========================================================================
+   HEADER P7 BARBER MASTER STUDIO — Laboratorio Aislado
+   Transparente sobre Hero -> Cristal Carbono Oscuro (Glassmorphism) al scroll
+   Menú móvil pantalla completa editorial en Fraunces + Switzer + IBM Plex Mono
+   ========================================================================== */
+
+:root {
+  --p7-hdr-font-display: var(--font-display, 'Fraunces', Georgia, serif);
+  --p7-hdr-font-accent: var(--font-accent, 'IBM Plex Mono', monospace);
+  --p7-hdr-font-sans: var(--font-sans, 'Switzer', sans-serif);
+  --p7-hdr-carbon: #0A0909;
+  --p7-hdr-carbon-glass: rgba(10, 9, 9, 0.85);
+  --p7-hdr-cream: #FDFDFC;
+  --p7-hdr-cream-muted: var(--p7-bone, #E8E5DF);
+  --p7-hdr-gold: #C3B9A0;
+  --p7-hdr-gold-deep: #AC986C;
+  --p7-hdr-red: #C1091E;
+  --p7-hdr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --p7-hdr-height: 56px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--p7-hdr-gold);
+  color: var(--p7-hdr-carbon);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: top 180ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Barra principal del Header
+      - Estado inicial (Hero): 100% transparente, sin fondo ni línea inferior
+      - Estado scroll (>= 50% del Hero): Cristal Carbono Oscuro sin corte brusco
+   -------------------------------------------------------------------------- */
+.p7-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: calc(var(--p7-hdr-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: linear-gradient(180deg, #03045E 0%, #03045E 42%, rgba(3, 4, 94, 0.62) 72%, rgba(3, 4, 94, 0) 100%);
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  transition:
+    background-color 420ms var(--p7-hdr-ease),
+    box-shadow 420ms var(--p7-hdr-ease),
+    backdrop-filter 420ms var(--p7-hdr-ease),
+    -webkit-backdrop-filter 420ms var(--p7-hdr-ease);
+}
+
+/* Estado al pasar la mitad del Hero: Azul #03045E sólido */
+.p7-header[data-scrolled="true"] {
+  background: #03045E;
+  background-color: #03045E;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px -10px rgba(0, 0, 0, 0.52);
+}
+
+/* Subpáginas: fondo negro puro sólido sin translucidez grisácea */
+[data-i18n-page]:not([data-i18n-page="home"]) .p7-header,
+[data-i18n-page]:not([data-i18n-page="home"]) .p7-header[data-scrolled="true"] {
+  background: #03045E;
+  background-color: #03045E;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.p7-header-inner {
+  width: 100%;
+  max-width: 1320px;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter, clamp(20px, 5vw, 80px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (min-width: 1401px) {
+  .p7-header-inner {
+    max-width: none;
+    padding-inline: clamp(28px, 3.2vw, 48px);
+  }
+}
+
+/* Marca (Logo + P7 Barber) */
+.p7-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--p7-hdr-cream);
+  min-height: 40px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.p7-brand-crest {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  transition: transform 280ms var(--p7-hdr-ease);
+}
+
+.p7-brand-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.p7-brand:hover .p7-brand-crest {
+  transform: scale(1.05);
+}
+
+/* Mini animación de entrada solo en la portada (#inicio) al recargar */
+@keyframes p7CrestIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes p7BrandTextIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-i18n-page="home"] .p7-header .p7-brand-crest {
+  animation: p7CrestIn 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-i18n-page="home"] .p7-header .p7-brand-name {
+  animation: p7BrandTextIn 920ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-i18n-page="home"] .p7-header .p7-brand-crest,
+  [data-i18n-page="home"] .p7-header .p7-brand-name {
+    animation: none;
+  }
+}
+
+.p7-brand-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 4px 2px;
+}
+
+.p7-brand-name {
+  display: inline-block;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.0625rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--p7-hdr-cream);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Coreografía de entrada al cargar: 1) Escudo entra de izq->der, 2) "P7 Barber" emerge del escudo */
+@keyframes p7CrestEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes p7WordEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .p7-header .p7-brand-crest {
+    animation: p7CrestEnter 1050ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    will-change: transform, opacity;
+  }
+
+  .p7-header .p7-brand-text .p7-brand-name {
+    animation: p7WordEmerge 1150ms cubic-bezier(0.22, 1, 0.36, 1) 740ms both;
+    will-change: transform, opacity;
+  }
+}
+
+/* Navegación central (oculta en móvil, visible en escritorio >= 960px) */
+.p7-nav {
+  display: none;
+}
+
+/* Acciones derecha */
+.p7-header-actions {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+/* Botón Reservar (oculto en móvil para dejar barra ultra limpia; visible en escritorio) */
+.p7-header-cta {
+  display: none;
+}
+
+/* Botón Menú (solo icono limpio flotando sobre el vídeo, sin círculo ni fondo) */
+.p7-menu-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin-right: -6px;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--p7-hdr-cream);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms var(--p7-hdr-ease), color 200ms ease;
+}
+
+/* Área táctil cómoda >= 44px */
+.p7-menu-trigger::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.p7-menu-trigger:hover {
+  background: transparent;
+}
+
+.p7-menu-trigger:active {
+  transform: scale(0.92);
+}
+
+.p7-menu-trigger:focus-visible {
+  outline: 2px solid var(--p7-hdr-red);
+  outline-offset: 3px;
+}
+
+.p7-align-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: var(--p7-hdr-red);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55));
+  transition: color 220ms ease, transform 220ms var(--p7-hdr-ease);
+}
+
+.p7-align-icon path {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 0;
+}
+
+@keyframes p7AlignDraw {
+  0% {
+    stroke-dashoffset: 12;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .p7-align-icon path {
+    animation: p7AlignDraw 260ms var(--p7-hdr-ease) backwards;
+  }
+
+  .p7-align-icon path:nth-child(1) {
+    animation-delay: 80ms;
+  }
+
+  .p7-align-icon path:nth-child(2) {
+    animation-delay: 160ms;
+  }
+
+  .p7-align-icon path:nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  .p7-align-icon path:nth-child(4) {
+    animation-delay: 300ms;
+  }
+
+  .p7-align-icon.is-resetting path {
+    animation: none;
+  }
+}
+
+.p7-menu-trigger:hover .p7-align-icon {
+  color: #e0152d;
+}
+
+/* --------------------------------------------------------------------------
+   2. Tablet y Escritorio (>= 768px): CTA Reservar + Botón Curved Menu visible
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  :root {
+    --p7-hdr-height: 70px;
+  }
+
+  .p7-brand {
+    gap: 11px;
+  }
+
+  .p7-brand-crest {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* CTA Reservar estilo Liquid Glass / Oro sutil */
+  .p7-header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 9999px;
+    font-family: var(--p7-hdr-font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--p7-hdr-cream);
+    background: rgba(241, 213, 146, 0.12);
+    border: 1px solid rgba(241, 213, 146, 0.38);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition:
+      background-color 240ms var(--p7-hdr-ease),
+      color 240ms var(--p7-hdr-ease),
+      border-color 240ms var(--p7-hdr-ease),
+      transform 220ms var(--p7-hdr-ease),
+      box-shadow 240ms var(--p7-hdr-ease);
+  }
+
+  .p7-header-cta:hover {
+    background: var(--p7-hdr-gold);
+    color: var(--p7-hdr-carbon);
+    border-color: var(--p7-hdr-gold);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -6px rgba(241, 213, 146, 0.35);
+  }
+
+  .p7-header-cta:focus-visible {
+    outline: 2px solid var(--p7-hdr-gold);
+    outline-offset: 3px;
+  }
+
+  .p7-menu-trigger {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    margin-right: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .p7-menu-trigger .p7-align-icon {
+    color: var(--p7-hdr-red);
+  }
+
+  .p7-menu-trigger:hover .p7-align-icon {
+    color: #e0152d;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. CURVED MENU (Solo Escritorio >= 1024px · 21st.dev)
+   -------------------------------------------------------------------------- */
+.p7-curved {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .p7-curved {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0ms linear 820ms;
+  }
+
+  .p7-curved.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0ms linear 0ms;
+  }
+
+  .p7-curved-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 6, 7, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity 520ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .p7-curved.is-open .p7-curved-backdrop {
+    opacity: 1;
+  }
+
+  .p7-curved-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(100vw, 560px);
+    height: 100dvh;
+    background-color: #0B0702;
+    color: #FFFFFF;
+    transform: translateX(calc(100% + 110px));
+    transition: transform 800ms cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+
+  .p7-curved.is-open .p7-curved-panel {
+    transform: translateX(0);
+  }
+
+  .p7-curved-svg {
+    position: absolute;
+    top: 0;
+    left: -99px;
+    width: 100px;
+    height: 100%;
+    fill: #0B0702;
+    stroke: none;
+    pointer-events: none;
+  }
+
+  .p7-curved-inner {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: clamp(32px, 4.5vh, 48px) clamp(36px, 5vw, 68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .p7-curved-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(195, 185, 160, 0.16);
+  }
+
+  .p7-curved-kicker {
+    font-family: var(--p7-hdr-font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--p7-hdr-gold, #AC986C);
+  }
+
+  .p7-menu-trigger--dark {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(195, 185, 160, 0.2);
+    color: #FFFFFF;
+  }
+
+  .p7-menu-trigger--dark .p7-align-icon {
+    color: #FFFFFF;
+  }
+
+  .p7-menu-trigger--dark:hover {
+    background: #242423;
+    border-color: #AC986C;
+  }
+
+  .p7-menu-trigger--dark:hover .p7-align-icon {
+    color: var(--p7-hdr-gold, #AC986C);
+  }
+
+  .p7-curved-nav {
+    display: flex;
+    flex-direction: column;
+    margin-block: auto;
+    padding-block: 16px;
+  }
+
+  .p7-curved-link {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: clamp(18px, 2.8vh, 26px) 0;
+    border-bottom: 1px solid rgba(195, 185, 160, 0.12);
+    text-decoration: none;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    transition: border-color 320ms ease, color 320ms ease;
+  }
+
+  .p7-curved-link:hover {
+    border-bottom-color: #AC986C;
+  }
+
+  .p7-curved-index {
+    font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+    font-style: normal;
+    font-size: clamp(0.95rem, 1.3vw, 1.125rem);
+    font-weight: 500;
+    color: var(--p7-gold-antique, #AC986C);
+    min-width: 30px;
+  }
+
+  .p7-curved-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    column-gap: 0.28em;
+    row-gap: 0.08em;
+    font-family: var(--font-display, 'Fraunces', Georgia, serif);
+    font-size: clamp(1.5rem, 2.35vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .p7-curved-word {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .p7-curved-char {
+    display: inline-block;
+    transition:
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 260ms ease;
+    transition-delay: calc(var(--char-i, 0) * 18ms);
+  }
+
+  .p7-curved-link:hover .p7-curved-text {
+    transform: translateX(-8px);
+  }
+
+  .p7-curved-link:hover .p7-curved-char {
+    transform: translateX(12px);
+    color: #C3B9A0;
+  }
+
+  .p7-curved-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
+  }
+
+  .p7-curved-langs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .p7-curved-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #786540, #C3B9A0 45%, #AC986C 70%, #786540);
+    color: #0A0909;
+    font-family: var(--p7-hdr-font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background-color 240ms var(--p7-hdr-ease),
+      color 240ms var(--p7-hdr-ease),
+      transform 200ms var(--p7-hdr-ease);
+  }
+
+  .p7-curved-cta:hover {
+    background: #AC986C;
+    color: #0A0909;
+    transform: translateY(-1px);
+  }
+
+  .p7-curved-meta {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p7-bone, #E8E5DF);
+  }
+}
+
+.p7-curved {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2.5 Selector de idioma desplegable horizontal hacia la izquierda (Tablet & Desktop >= 768px)
+   -------------------------------------------------------------------------- */
+.p7-hdr-lang {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .p7-hdr-lang {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    margin-right: 4px;
+  }
+
+  .p7-hdr-lang-panel {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translateX(10px);
+    padding: 0;
+    margin-right: 0;
+    border-radius: 9999px;
+    background: rgba(10, 9, 9, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding 280ms ease,
+      margin-right 280ms ease;
+  }
+
+  .p7-hdr-lang.is-open .p7-hdr-lang-panel {
+    max-width: 170px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    padding: 3px 6px;
+    margin-right: 8px;
+  }
+
+  .p7-hdr-lang-opt {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    opacity: 0.62;
+    transition: opacity 180ms ease, transform 180ms ease, text-shadow 180ms ease;
+  }
+
+  .p7-hdr-lang-opt[data-lang="es"] {
+    color: var(--p7-colombia-yellow, #FCD116);
+  }
+
+  .p7-hdr-lang-opt[data-lang="en"] {
+    color: #3B7BF6;
+  }
+
+  .p7-hdr-lang-opt[data-lang="de"] {
+    color: #E02438;
+  }
+
+  .p7-hdr-lang-opt:hover,
+  .p7-hdr-lang-opt.is-active {
+    opacity: 1;
+  }
+
+  .p7-hdr-lang-opt.is-active::after {
+    content: '';
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .p7-hdr-lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 38px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font-family: var(--font-accent, 'IBM Plex Mono', monospace);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .p7-hdr-lang-trigger:hover,
+  .p7-hdr-lang.is-open .p7-hdr-lang-trigger {
+    opacity: 0.85;
+  }
+
+  .p7-hdr-lang-trigger:focus-visible,
+  .p7-hdr-lang-opt:focus-visible {
+    outline: 2px solid var(--p7-hdr-red, #C1091E);
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 1401px) {
+  .p7-hdr-lang-panel {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    gap: 2px;
+  }
+
+  .p7-hdr-lang.is-open .p7-hdr-lang-panel {
+    padding: 0 4px;
+    margin-right: 6px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. StaggeredMenu Unificado (Móvil, Tablet y Ordenador · Pantalla completa)
+   -------------------------------------------------------------------------- */
+.p7-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #03045E 0%, #03045E 42%, rgba(3, 4, 94, 0.62) 72%, rgba(3, 4, 94, 0) 100%);
+  transition:
+    visibility 0ms linear 520ms,
+    background-color 0ms linear 0ms;
+}
+
+.p7-drawer.is-open,
+#p7-mobile-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  background-color: #0A0909;
+  transition:
+    visibility 0ms linear 0ms,
+    background-color 180ms ease 180ms;
+}
+
+/* Escalado editorial limpio para Tablet y Ordenador (>= 768px) */
+@media (min-width: 768px) {
+  .p7-drawer-nav,
+  .p7-drawer-foot {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+
+  .p7-drawer-top {
+    width: auto;
+    max-width: none;
+    padding-inline: clamp(28px, 5vw, 56px);
+  }
+
+  .p7-drawer-nav {
+    padding-inline: clamp(28px, 5vw, 56px);
+  }
+
+  .p7-drawer-list {
+    gap: clamp(16px, 2.4vh, 26px);
+  }
+
+  .p7-drawer-label {
+    font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  }
+
+  .p7-drawer-num {
+    font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  }
+
+  .p7-drawer-foot {
+    padding-inline: clamp(28px, 5vw, 56px);
+  }
+}
+
+.p7-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 7, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p7-drawer.is-open .p7-drawer-backdrop {
+  opacity: 1;
+}
+
+/* Láminas de entrada escalonadas (StaggeredMenu prelayers) */
+.p7-sm-prelayers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.p7-sm-prelayer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 360ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.p7-sm-prelayer--gold {
+  background: var(--p7-hdr-red, #C1091E);
+  transition-delay: 135ms;
+}
+
+.p7-sm-prelayer--blue {
+  background: var(--p7-colombia-yellow, #FCD116);
+  transition-delay: 90ms;
+}
+
+.p7-sm-prelayer--red {
+  background: var(--p7-hdr-red, #C1091E);
+  transition-delay: 45ms;
+}
+
+.p7-drawer.is-open .p7-sm-prelayer--gold {
+  transform: translate3d(0, 0, 0);
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms;
+}
+
+.p7-drawer.is-open .p7-sm-prelayer--blue {
+  transform: translate3d(0, 0, 0);
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+}
+
+.p7-drawer.is-open .p7-sm-prelayer--red {
+  transform: translate3d(0, 0, 0);
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+
+.p7-drawer-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 clamp(24px, 6vw, 38px) calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #0A0909;
+  border-bottom: 3px solid #C1091E;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 340ms cubic-bezier(0.76, 0, 0.24, 1) 0ms;
+  will-change: transform;
+  overflow-y: auto;
+}
+
+.p7-drawer.is-open .p7-drawer-sheet {
+  transform: translate3d(0, 0, 0);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1) 185ms;
+}
+
+.p7-drawer-top {
+  height: calc(var(--p7-hdr-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  margin-inline: calc(clamp(24px, 6vw, 38px) * -1);
+  padding-inline: clamp(24px, 6vw, 38px);
+  background: linear-gradient(180deg, #03045E 0%, #03045E 64%, rgba(3, 4, 94, 0.65) 86%, rgba(10, 9, 9, 0.96) 100%);
+  border-bottom: 0;
+  padding-bottom: 10px;
+}
+
+/* Botón Close × animado (port vanilla de Lucide Animated XIcon) */
+.p7-sm-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #E30613;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.p7-sm-close:hover {
+  opacity: 0.9;
+}
+
+.p7-sm-close:active {
+  transform: scale(0.92);
+}
+
+.p7-x {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: #E30613;
+}
+
+.p7-x path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.p7-x.is-drawing path {
+  animation: p7-x-draw 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.p7-x.is-drawing path:nth-child(2) {
+  animation-delay: 200ms;
+}
+
+@keyframes p7-x-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Enlaces grandes StaggeredMenu + superíndice 01–05 */
+.p7-drawer-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: 20px;
+}
+
+.p7-drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 18px);
+}
+
+.p7-drawer-item {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.p7-drawer-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-block: 4px;
+  text-decoration: none;
+  color: var(--p7-hdr-cream);
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(115%) rotate(6deg);
+  transform-origin: 0% 100%;
+  opacity: 0;
+  transition:
+    transform 420ms cubic-bezier(0.76, 0, 0.24, 1) 0ms,
+    opacity 240ms ease 0ms,
+    color 220ms ease;
+}
+
+.p7-drawer.is-open .p7-drawer-link {
+  transform: translateY(0) rotate(0deg);
+  opacity: 1;
+  transition:
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1) calc(250ms + var(--stagger, 0) * 65ms),
+    opacity 460ms ease calc(250ms + var(--stagger, 0) * 65ms),
+    color 220ms ease;
+}
+
+.p7-drawer-link:active,
+.p7-drawer-link:hover {
+  color: var(--p7-hdr-red);
+}
+
+.p7-drawer-label {
+  font-family: 'Cabinet Grotesk', var(--font-sans, 'Switzer', sans-serif);
+  font-size: clamp(1.38rem, 5.8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+/* Subsecciones (misma fuente que 1–4 + gris apagado + flip 3D) */
+.p7-drawer-sub {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 36px;
+  padding: 4px 0 4px 2px;
+  text-decoration: none;
+  font-family: 'Cabinet Grotesk', var(--font-sans, 'Switzer', sans-serif);
+  font-style: normal;
+  font-size: clamp(1.02rem, 4vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: rgba(242, 239, 233, 0.56);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 220ms ease;
+}
+
+.p7-drawer-sub:hover,
+.p7-drawer-sub:active {
+  color: var(--p7-hdr-red);
+}
+
+.p7-flip-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.p7-flip-piece {
+  display: inline-block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 50% -0.5em;
+  opacity: 0;
+}
+
+.p7-drawer.is-flipping .p7-flip-piece {
+  animation: p7-flip 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+@keyframes p7-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg);
+  }
+}
+
+.p7-drawer-num {
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.38rem, 5.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: #E30613;
+  margin-top: 0;
+  opacity: 0;
+  transition: opacity 380ms ease 0ms;
+}
+
+.p7-drawer.is-open .p7-drawer-num {
+  opacity: 1;
+  transition: opacity 480ms ease calc(340ms + var(--stagger, 0) * 65ms);
+}
+
+/* Pie StaggeredMenu: selector de idioma en rojo + icono Instagram centrado */
+.p7-drawer-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 320ms ease 0ms,
+    transform 360ms ease 0ms;
+}
+
+.p7-drawer.is-open .p7-drawer-foot {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 480ms ease 460ms,
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 460ms;
+}
+
+.p7-sm-langs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--p7-hdr-font-accent, 'IBM Plex Mono', monospace);
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.p7-sm-lang {
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  min-height: 36px;
+  min-width: 36px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.56;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease, opacity 200ms ease, transform 180ms ease, text-shadow 200ms ease;
+}
+
+/* Bandera de España: ES (Amarillo) · EN (Rojo) */
+.p7-sm-lang[data-lang="es"] {
+  color: #FFD100;
+}
+
+.p7-sm-lang[data-lang="en"] {
+  color: #E30613;
+}
+
+.p7-sm-lang.is-active,
+.p7-sm-lang[aria-current="true"] {
+  opacity: 1;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.p7-sm-lang[data-lang="es"].is-active,
+.p7-sm-lang[data-lang="es"][aria-current="true"] {
+  text-shadow: 0 0 14px rgba(255, 209, 0, 0.38);
+}
+
+.p7-sm-lang[data-lang="en"].is-active,
+.p7-sm-lang[data-lang="en"][aria-current="true"] {
+  text-shadow: 0 0 14px rgba(227, 6, 19, 0.42);
+}
+
+.p7-sm-lang:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.p7-sm-lang:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.p7-sm-lang-sep {
+  color: rgba(253, 253, 252, 0.28);
+  user-select: none;
+}
+
+.p7-sm-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p7-sm-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #E1306C;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.p7-sm-social-link:hover {
+  transform: scale(1.08);
+  opacity: 0.92;
+}
+
+.p7-ig-svg {
+  width: 34px;
+  height: 34px;
+  shape-rendering: geometricPrecision;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 92, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p7-header,
+  .p7-drawer,
+  .p7-drawer-backdrop,
+  .p7-drawer-sheet,
+  .p7-drawer-item,
+  .p7-drawer-foot,
+  .p7-burger-line {
+    transition: none !important;
+  }
+
+  .p7-flip-piece {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .p7-drawer-letter {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .p7-x path {
+    animation: none !important;
+  }
+}
+
+
+/* Separador fino bandera de España entre secciones (rojo · amarillo · rojo) */
+.colombia-divider {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    #E30613 0%,
+    #E30613 25%,
+    #FFD100 25%,
+    #FFD100 75%,
+    #E30613 75%,
+    #E30613 100%
+  );
+  opacity: 1;
+}
