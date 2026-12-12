@@ -262,6 +262,30 @@
   background-clip: text;
 }
 
+@font-face {
+  font-family: 'Melodrama';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/melodrama-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Melodrama';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/melodrama-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Melodrama';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/melodrama-700.woff2') format('woff2');
+}
+
 .border-gold-subtle {
   border-color: rgba(172, 152, 108, 0.3);
 }

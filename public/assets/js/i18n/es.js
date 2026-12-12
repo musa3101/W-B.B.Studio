@@ -66,7 +66,7 @@
 
     /* Hero + Cinta */
     'hero.posterAlt': 'Interior de Blessed Barber Studio en Palma de Mallorca',
-    'hero.title': 'Precisión en cada corte.',
+    'hero.title': 'Precisión en cada corte',
     'hero.cta': 'Reservar cita',
     'hero.pauseBg': 'Pausar ambiente',
     'hero.playBg': 'Reproducir ambiente',
