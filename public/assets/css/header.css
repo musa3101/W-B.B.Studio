@@ -301,8 +301,8 @@
   display: block;
   width: 22px;
   height: 22px;
-  color: var(--p7-hdr-red);
-  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55));
+  color: #E1061B;
+  filter: drop-shadow(0 0 6px rgba(225, 6, 27, 0.35));
   transition: color 220ms ease, transform 220ms var(--p7-hdr-ease);
 }
 

@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Botón "Volver atrás" (CodePen Sven Finger invertido + Paleta Blessed)
+   - Cuadradito con borde rojo puro (#E1061B)
+   - Flecha azul estudio (#3B6FD4) apuntando a la izquierda (←)
+   - Texto: "Atrás" en móvil (< 768px), "Volver atrás" en tablet/ordenador (>= 768px)
+   - Color texto: blanco (#FFFFFF) en fondo oscuro, negro (#0A0909) en fondo claro
+   ========================================================================== */
+
+.bbs-back-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  color: #FFFFFF;
+  background: transparent;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  padding: 10px 16px 10px 44px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 260ms ease,
+    color 260ms ease,
+    transform 200ms ease;
+}
+
+/* En páginas con fondo claro (reservar, aviso-legal, privacidad, cookies) */
+.reservar-page-main .bbs-back-btn,
+.legal-main .bbs-back-btn,
+.bbs-back-btn--light {
+  color: #0A0909;
+}
+
+.bbs-back-btn .bbs-back-label,
+.bbs-back-btn .bbs-back-arrow {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.bbs-back-btn .bbs-back-label {
+  display: inline-block;
+  transition: transform 0.48s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.bbs-back-txt-sm {
+  display: inline;
+}
+
+.bbs-back-txt-lg {
+  display: none;
+}
+
+.bbs-back-btn .bbs-back-arrow {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 12px;
+  margin-top: -6px;
+  fill: #3B6FD4;
+  transition:
+    transform 0.48s cubic-bezier(0.86, 0, 0.07, 1),
+    opacity 0.38s cubic-bezier(0.86, 0, 0.07, 1),
+    fill 260ms ease;
+}
+
+/* Flecha invertida hacia la izquierda (←) */
+.bbs-back-btn .bbs-back-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.bbs-back-btn .bbs-back-arrow--before {
+  left: 6px;
+  transform-origin: left center;
+}
+
+.bbs-back-btn .bbs-back-arrow--after {
+  right: 6px;
+  opacity: 0;
+  transform: translateX(75%) scaleX(0.1);
+  transform-origin: right center;
+}
+
+/* Hover (desktop) y Active (móvil/touch) */
+.bbs-back-btn:hover .bbs-back-label,
+.bbs-back-btn:active .bbs-back-label {
+  transform: translateX(-34px);
+}
+
+.bbs-back-btn:hover .bbs-back-arrow--before,
+.bbs-back-btn:active .bbs-back-arrow--before {
+  opacity: 0;
+  transform: translateX(-75%) scaleX(0.1);
+}
+
+.bbs-back-btn:hover .bbs-back-arrow--after,
+.bbs-back-btn:active .bbs-back-arrow--after {
+  opacity: 1;
+  transform: translateX(0) scaleX(1);
+}
+
+.bbs-back-btn:active {
+  transform: scale(0.97);
+}
+
+.bbs-back-btn:focus-visible {
+  outline: 2px solid #3B6FD4;
+  outline-offset: 4px;
+}
+
+/* Tablet y Ordenador (>= 768px): texto "Volver atrás" + padding cómodo */
+@media (min-width: 768px) {
+  .bbs-back-btn {
+    padding: 10px 18px 10px 52px;
+  }
+
+  .bbs-back-txt-sm {
+    display: none;
+  }
+
+  .bbs-back-txt-lg {
+    display: inline;
+  }
+
+  .bbs-back-btn .bbs-back-arrow {
+    width: 34px;
+    height: 14px;
+    margin-top: -7px;
+  }
+
+  .bbs-back-btn .bbs-back-arrow--before {
+    left: 8px;
+  }
+
+  .bbs-back-btn .bbs-back-arrow--after {
+    right: 8px;
+  }
+
+  .bbs-back-btn:hover .bbs-back-label,
+  .bbs-back-btn:active .bbs-back-label {
+    transform: translateX(-42px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bbs-back-btn,
+  .bbs-back-btn .bbs-back-label,
+  .bbs-back-btn .bbs-back-arrow {
+    transition: none;
+  }
+}

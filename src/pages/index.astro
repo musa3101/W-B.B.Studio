@@ -54,6 +54,9 @@
   <link rel="preload" as="image" href="/assets/video/blessed/hero-bn-poster.avif" type="image/avif" fetchpriority="high">
 
   <!-- Preconexión y fuentes oficiales (Fraunces + IBM Plex Mono + Switzer) -->
+  <link rel="preconnect" href="https://maps.google.com">
+  <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
 
@@ -69,6 +72,7 @@
   <link rel="stylesheet" href="/assets/css/contacto.css?v=20261212a">
   <link rel="stylesheet" href="/assets/css/app.css?v=20261212a">
   <link rel="stylesheet" href="/assets/css/footer.css?v=20261212a">
+  <link rel="stylesheet" href="/assets/css/action-button.css?v=20261212a">
 
   <script is:inline type="application/ld+json">
   {
@@ -1540,12 +1544,16 @@
             </div>
 
             <div class="reserva-actions">
-              <a href="/reservar" class="reserva-editorial-cta">
-                <span data-i18n="nav.book">Reservar cita</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+              <a href="/reservar" class="liquid-glass-btn">
+                <span class="liquid-glass-surface" aria-hidden="true"></span>
+                <span class="liquid-glass-blur" aria-hidden="true"></span>
+                <span class="liquid-glass-label">
+                  <span data-i18n="nav.book">Reservar cita</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
               </a>
             </div>
 
@@ -1583,7 +1591,7 @@
           title="Ubicación de Blessed Barber Studio en Carrer Miquel Marquès, 12, 07005 Palma"
           data-i18n-attr="title:map.iframeTitle"
           src="https://maps.google.com/maps?q=Carrer%20Miquel%20Marqu%C3%A8s%2C%2012%2C%2007005%2C%20Palma&t=&z=16&ie=UTF8&iwloc=&output=embed"
-          loading="lazy"
+          loading="eager"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
       </div>
@@ -1817,12 +1825,16 @@
           </p>
         </div>
 
-        <a href="/app" class="app-band-link">
-          <span class="app-band-link-text" data-i18n="appBand.cta">Blessed App</span>
-          <svg class="app-band-link-arrow" viewBox="0 0 130 12" fill="none" aria-hidden="true" preserveAspectRatio="none">
-            <line x1="0" y1="6" x2="123" y2="6" stroke="currentColor" stroke-width="1.6" />
-            <polyline points="117,2 124,6 117,10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+        <a href="/app" class="liquid-glass-btn liquid-glass-btn--sm">
+          <span class="liquid-glass-surface" aria-hidden="true"></span>
+          <span class="liquid-glass-blur" aria-hidden="true"></span>
+          <span class="liquid-glass-label">
+            <span data-i18n="appBand.cta">Blessed App</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
         </a>
       </div>
 
