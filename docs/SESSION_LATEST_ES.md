@@ -12,7 +12,8 @@
 
 ## Cómo está organizado
 - `src/pages/index.astro` → portada (`/`).
-- `src/pages/secciones/*.astro` → 8 páginas: `equipo`, `precios`, `galeria`, `reservar`, `app`, `aviso-legal`, `privacidad`, `cookies` (URL: `/secciones/<nombre>`).
+- `src/pages/*.astro` → 8 páginas con URLs limpias (sin `/secciones/`): `/equipo`, `/precios`, `/galeria`, `/reservar`, `/app`, `/aviso-legal`, `/privacidad`, `/cookies` (con `public/_redirects` 301 desde `/secciones/*`).
+- `src/data/` + `src/lib/content.ts` → contratos de datos tipados (`galeria-1`, `galeria-2`, `galeria-3`, `precios`, `equipo`, `negocio`) preparados para conectar el futuro backend de Next Tool sin tocar las páginas.
 - `public/assets/` → CSS, JS, fuentes locales, imágenes, vídeos y favicons (copiados tal cual del boceto).
 - Los `<script>` y `<style>` llevan `is:inline` para que Astro no los toque (el comportamiento es idéntico al boceto).
 - Si cambias un CSS/JS, sube su versión `?v=...` en las páginas para que Safari no use la copia antigua.
