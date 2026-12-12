@@ -93,10 +93,6 @@ html {
   background-color: #0A0909;
 }
 
-html.is-smooth-ready {
-  scroll-behavior: smooth;
-}
-
 /* Overscroll nativo en negro carbono uniforme */
 
 html.p7-scroll-locked {

@@ -12,17 +12,28 @@
   <script is:inline>
     (function () {
       try {
-        var pending = sessionStorage.getItem('p7_nav_restore') === '1' || Boolean(sessionStorage.getItem('p7_nav_in_subpage'));
-        if (!pending) return;
-        var raw = sessionStorage.getItem('p7_nav_origin');
-        if (!raw) return;
-        var origin = JSON.parse(raw);
         var p = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/i, '');
         var cur = (p === '' || p === '/index') ? '/' : p;
-        if (origin && (origin.file === cur || origin.file === 'index.html') && Number(origin.scrollY) > 0) {
+        var targetY = 0;
+
+        var pending = sessionStorage.getItem('p7_nav_restore') === '1' || Boolean(sessionStorage.getItem('p7_nav_in_subpage'));
+        if (pending) {
+          var raw = sessionStorage.getItem('p7_nav_origin');
+          if (raw) {
+            var origin = JSON.parse(raw);
+            if (origin && (origin.file === cur || origin.file === 'index.html')) {
+              targetY = Number(origin.scrollY) || 0;
+            }
+          }
+        } else {
+          var reloadY = Number(sessionStorage.getItem('p7_reload_scrollY') || 0);
+          if (reloadY > 0) targetY = reloadY;
+        }
+
+        if (targetY > 0) {
           if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
           document.documentElement.style.visibility = 'hidden';
-          setTimeout(function () { document.documentElement.style.visibility = ''; }, 1200);
+          setTimeout(function () { document.documentElement.style.visibility = ''; }, 900);
         }
       } catch (_) {}
     })();
@@ -62,7 +73,7 @@
 
   <!-- Hojas de estilo -->
   <link rel="stylesheet" href="/assets/css/fonts.css?v=20261212a">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261212f">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261212g">
   <link rel="stylesheet" href="/assets/css/hero-triptico.css?v=20261212a">
   <link rel="stylesheet" href="/assets/css/sections.css?v=20261212a">
   <link rel="stylesheet" href="/assets/css/header.css?v=20261212c">
@@ -1952,7 +1963,7 @@
 <script is:inline defer src="/assets/js/i18n/en.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/i18n/de.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/i18n/engine.js?v=20261212a"></script>
-<script is:inline defer src="/assets/js/nav-memory.js?v=20261212astro4"></script>
+<script is:inline defer src="/assets/js/nav-memory.js?v=20261212astro5"></script>
 <script is:inline defer src="/assets/js/header.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/cinta.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/footer.js?v=20261212a"></script>

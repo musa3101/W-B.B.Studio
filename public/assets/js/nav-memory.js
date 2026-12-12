@@ -9,6 +9,7 @@
   const ORIGIN_KEY = 'p7_nav_origin';
   const RESTORE_KEY = 'p7_nav_restore';
   const SUBPAGE_KEY = 'p7_nav_in_subpage';
+  const RELOAD_KEY = 'p7_reload_scrollY';
   const SUBPAGES = ['galeria', 'equipo', 'app', 'precios', 'reservar', 'aviso-legal', 'privacidad', 'cookies'];
 
   const normalizePath = (p) => {
@@ -77,6 +78,7 @@
       const isPending = sessionStorage.getItem(RESTORE_KEY) === '1' || Boolean(fromSubpage);
 
       if (isPending) {
+        sessionStorage.removeItem(RELOAD_KEY);
         const raw = sessionStorage.getItem(ORIGIN_KEY);
         if (raw) {
           const origin = JSON.parse(raw);
@@ -86,6 +88,12 @@
         }
         sessionStorage.removeItem(RESTORE_KEY);
         sessionStorage.removeItem(SUBPAGE_KEY);
+      } else {
+        const reloadY = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+        if (reloadY > 0) {
+          pendingTargetY = reloadY;
+          sessionStorage.removeItem(RELOAD_KEY);
+        }
       }
 
       if (pendingTargetY === null) {
@@ -131,10 +139,20 @@
       restoreIfPending();
     });
 
-    // Quitar smooth antes de recargar/salir para que Safari restaure el scroll al instante sin saltar desde Inicio
+    // Guardar scroll real al recargar o salir para evitar salto desde Inicio en Safari
     window.addEventListener('pagehide', () => {
-      document.documentElement.classList.remove('is-smooth-ready');
       try {
+        const currentY =
+          document.body && document.body.style.position === 'fixed' && document.body.style.top
+            ? Math.abs(parseInt(document.body.style.top, 10)) || lastKnownScrollY
+            : Math.round(window.scrollY || window.pageYOffset || 0) || lastKnownScrollY;
+
+        if (currentY > 0) {
+          sessionStorage.setItem(RELOAD_KEY, String(currentY));
+        } else {
+          sessionStorage.removeItem(RELOAD_KEY);
+        }
+
         const raw = sessionStorage.getItem(ORIGIN_KEY);
         const origin = raw ? JSON.parse(raw) : null;
         if (origin && origin.file === cur && lastKnownScrollY > 0 && !(Number(origin.scrollY) > 0)) {
@@ -145,10 +163,22 @@
     });
     window.addEventListener('load', () => {
       restoreIfPending();
-      setTimeout(() => {
-        document.documentElement.classList.add('is-smooth-ready');
-      }, 450);
     }, { once: true });
+
+    // Scroll suave solo al pulsar enlaces internos (#ancla)
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const hash = a.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        history.pushState(null, '', hash);
+      } catch (_) {}
+    });
   }
 
   /* 2. Guardar origen exacto al salir hacia una página secundaria interna */
