@@ -188,6 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoElements = new Map();
   const swipe = { id: -1, x: 0, y: 0, done: false };
 
+  strip.innerHTML = '';
+
   for (let i = 0; i < totalSlides; i++) {
     const realIndex = mod(i);
     const item = items[realIndex];
@@ -226,10 +228,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const img = document.createElement('img');
       img.src = item.src;
       img.alt = getItemAlt(item);
+      img.width = 900;
+      img.height = 1200;
       img.draggable = false;
       img.decoding = 'async';
       img.loading = Math.abs(i - pos) <= 2 ? 'eager' : 'lazy';
-      btn.appendChild(img);
+      if (i === pos) img.fetchPriority = 'high';
+
+      const trabajoMatch = typeof item.src === 'string' && item.src.match(/^(.*\/trabajo-\d+)-900w\.webp$/);
+      if (trabajoMatch) {
+        const base = trabajoMatch[1];
+        const picture = document.createElement('picture');
+        const sourceAvif = document.createElement('source');
+        sourceAvif.type = 'image/avif';
+        sourceAvif.srcset = `${base}-480w.avif 480w, ${base}-900w.avif 900w`;
+        sourceAvif.sizes = '(max-width: 640px) 72vw, 420px';
+
+        const sourceWebp = document.createElement('source');
+        sourceWebp.type = 'image/webp';
+        sourceWebp.srcset = `${base}-480w.webp 480w, ${base}-900w.webp 900w`;
+        sourceWebp.sizes = '(max-width: 640px) 72vw, 420px';
+
+        picture.appendChild(sourceAvif);
+        picture.appendChild(sourceWebp);
+        picture.appendChild(img);
+        btn.appendChild(picture);
+      } else {
+        btn.appendChild(img);
+      }
     }
 
     btn.addEventListener('click', () => {
