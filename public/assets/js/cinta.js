@@ -50,6 +50,14 @@
     section.addEventListener('mouseleave', () => { isHovered = false; });
 
     window.addEventListener('resize', ensureCopies, { passive: true });
+    document.addEventListener('p7:langchange', () => {
+      window.requestAnimationFrame(() => {
+        ensureCopies();
+        if (groupWidth > 0) {
+          x = ((x % groupWidth) - groupWidth) % groupWidth;
+        }
+      });
+    });
 
     function tick(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
