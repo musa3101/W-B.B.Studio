@@ -373,6 +373,13 @@ document.addEventListener('DOMContentLoaded', () => {
     ).toUpperCase().slice(0, 2);
     if (langCurrent) langCurrent.textContent = code;
     if (langWrap) {
+      const panel = langWrap.querySelector('.p7-hdr-lang-panel');
+      if (panel && window.P7I18n) {
+        panel.setAttribute('aria-label', window.P7I18n.t('a11y.langMenu'));
+      }
+      if (langTrigger && window.P7I18n) {
+        langTrigger.setAttribute('aria-label', window.P7I18n.t('a11y.langToggle'));
+      }
       langWrap.querySelectorAll('.p7-hdr-lang-opt').forEach((opt) => {
         const match = (opt.getAttribute('data-lang') || '').toUpperCase() === code;
         opt.classList.toggle('is-active', match);
