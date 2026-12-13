@@ -1,18 +1,18 @@
 # ROADMAP — Blessed Barber Studio (`W-B.B.Studio`, Astro) · Progreso: ~99 %
 
 ## Completado
-- [x] Diseño completo y aprobado en Móvil, iPad y Ordenador.
+- [x] Diseño completo y aprobado en Móvil, iPad y Ordenador (`11` páginas estáticas en Astro).
 - [x] Migración a Astro en carpeta independiente (`W-B.B.Studio`) y repo GitHub (`musa3101/W-B.B.Studio`).
 - [x] URLs limpias sin `/secciones/` + redirecciones `301` (`public/_redirects`).
 - [x] Capa de datos tipada en `src/data/` + `src/lib/content.ts` lista para Next Tool.
-- [x] Nuevos botones de acción (`action-button.css`) y volver atrás (`back-button.css`) full responsive.
-- [x] Menú StaggeredMenu pulido (rojo `#E1061B`, `1.`–`4.` delante, sin velo azul al cerrar).
-- [x] Safari iOS: gesto atrás y recarga en sección sin saltos (`nav-memory.js`).
-- [x] Mapa optimizado (`preconnect` + `loading="eager"`) y Lighthouse `97/100` Móvil · `99/100` Ordenador.
-- [x] Traducción 100 % en **ES / EN / DE** (`404` claves en paridad) verificada en Chrome real sobre las 9 páginas.
-- [x] Cinta roja de portada actualizada con `A 2 MIN DE PLAZA ESPAÑA` y `CORTES DESDE 14 €` (ES / EN / DE) y desplegada en `main`.
+- [x] Traducción 100 % en **ES / EN / DE** (`416` claves en paridad) verificada en Chrome real.
+- [x] Hero SEO (`Barbería en Palma de Mallorca` en Clash Grotesk local) + cinta roja (`4 MIN DE PLAZA DE ESPAÑA`, `CORTES DESDE 14 €`).
+- [x] Flujo exclusivo QR / Linktree de Gustavo (`/equipo/gustavo` + `/equipo/gustavo/reservar` en 1 toque a Setmore y Booksy).
+- [x] Sistema de 5 loadings *Weight Sweep Preloader* (`01-inicio` `6,5 s`; `02`–`05` y mini loading QR Gustavo `~3,3 s`) con fuentes locales sin parpadeo, recarga inteligente sin pesadez y vídeo Hero sincronizado en `0:00` con bucle infinito.
+- [x] Ajustes finos mobile UI (botón *Blessed App* sin pisar mockup, FAQ estilizado, legales limpios, botón «Atrás» iOS al primer toque, `DE` amarillo en menú, `BLESSED APP` y `by MYNEXT` en footer, nieve estacional automática nov–feb).
+- [x] Todo desplegado en producción (`main` · commit `8dbd076`) y carpeta `Borrador/` ignorada en `.gitignore`.
 
 ## Próximos pasos
-- [ ] **Lunes:** Conectar dominio propio + migrar a **GitHub Pages 24/7** (anti-bloqueos LaLiga, Cloudflare en Solo DNS / Nube Gris) + limpiar `canonical`/`og:url` y textos legales.
+- [ ] **Próxima sesión:** Conectar dominio propio + migrar a **GitHub Pages 24/7** (anti-bloqueos LaLiga, Cloudflare en Solo DNS / Nube Gris) + actualizar `canonical`/`og:url`/JSON-LD y textos legales en las `11` páginas.
 - [ ] Añadir datos fiscales (NIF y razón social) cuando los pase Gustavo.
-- [ ] Integración futura con backend de **Next Tool** en `src/lib/content.ts` (y bio/especialidades de Gustavo si las pasa).
+- [ ] Integración futura con backend de **Next Tool** en `src/lib/content.ts`.
