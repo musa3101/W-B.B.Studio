@@ -15,6 +15,10 @@
     'meta.home.ogLocale': 'de_DE',
     'meta.equipo.title': 'Unser Team · Blessed Barber Studio',
     'meta.equipo.desc': 'Lerne Gustavo und Deiby kennen, die Barber von Blessed Barber Studio in Palma de Mallorca.',
+    'meta.gustavo.title': 'Gustavo Quiñónez · Blessed Barber Studio',
+    'meta.gustavo.desc': 'Lerne Gustavo Quiñónez im Blessed Barber Studio in Palma de Mallorca kennen und buche deinen Termin direkt online bei ihm.',
+    'meta.gustavoBooking.title': 'Bei Gustavo buchen · Blessed Barber Studio',
+    'meta.gustavoBooking.desc': 'Wähle deine Buchungsplattform und buche deinen Termin direkt online bei Gustavo Quiñónez in Palma.',
     'meta.galeria.title': 'Galerie · Blessed Barber Studio',
     'meta.galeria.desc': 'Vollständige Galerie mit Haarschnitten und Arbeiten im Blessed Barber Studio, Palma de Mallorca.',
     'meta.prices.title': 'Preisliste · Blessed Barber Studio',
@@ -69,7 +73,7 @@
 
     /* Hero + Laufband */
     'hero.posterAlt': 'Innenansicht des Blessed Barber Studio in Palma de Mallorca',
-    'hero.title': 'Präzision in jedem Schnitt',
+    'hero.title': 'Barbershop in Palma de Mallorca',
     'hero.cta': 'Termin buchen',
     'hero.pauseBg': 'Ambiente pausieren',
     'hero.playBg': 'Ambiente abspielen',
@@ -77,7 +81,7 @@
     'ribbon.cutBeard': 'SCHNITT & BART',
     'ribbon.rating': 'FADE & STIL',
     'ribbon.since': 'MO–SA 10:00–20:00',
-    'ribbon.nearPlaza': '2 MIN. VON DER PLAZA ESPAÑA',
+    'ribbon.nearPlaza': '4 MIN. VON DER PLAZA DE ESPAÑA',
     'ribbon.fromPrice': 'HAARSCHNITTE AB 14 €',
     'ribbon.dye': 'FARBE',
     'ribbon.perms': 'DAUERWELLE',
@@ -232,6 +236,7 @@
     'booking.title': 'Buche deinen Termin.',
     'booking.desc': 'Wähle deinen Barber, Gustavo oder Deiby, und buche deinen Termin online',
     'booking.pageSub': 'Wähle deinen Barber, Gustavo oder Deiby, und buche deinen Termin online. So sicherst du dir deine Wunschzeit ohne Wartezeit im Studio.',
+    'booking.gustavoSub': 'Buche deinen Termin direkt online bei Gustavo Quiñónez. So sicherst du dir deine Wunschzeit ohne Wartezeit im Studio.',
     'booking.optionsAria': 'Buchungsoptionen',
     'booking.howHeading': 'Wie möchtest du buchen?',
     'booking.chooseBarber': 'Wähle deinen Barber',
@@ -375,6 +380,8 @@
     'team.bookRing': 'TERMIN BUCHEN · ONLINE ·',
     'team.b2.dotAria': 'Barber 2: Deiby Gómez',
     'team.back': 'Zurück',
+    'team.gustavo.title': 'Über mich',
+    'team.gustavo.webBtn': 'Unsere Website',
 
     /* Seite: Galerie 3 (galeria.html + galeria3-data.js) */
     'gallery.carouselAria': 'Vollständige Galerie mit Schnitten des Blessed Barber Studio',
@@ -446,6 +453,13 @@
     'cook.s2.li2': '<strong>Interaktive Karte (Google Maps):</strong> Bei der Anzeige der eingebetteten Standortkarte im Abschnitt <em>Wo du uns findest</em> kann Google eigene Cookies setzen oder technische Verbindungsdaten gemäß seiner Datenschutzerklärung (<a href="https://policies.google.com" target="_blank" rel="noopener noreferrer">policies.google.com</a>) verarbeiten.',
     'cook.s2.li3': '<strong>Externe Links (Online-Buchung, WhatsApp, Instagram):</strong> Beim Klicken auf diese Schaltflächen verlassen Sie unsere Website; auf den jeweiligen Plattformen gelten deren eigene Cookie-Richtlinien.',
     'cook.s3.h2': '3. Cookies deaktivieren oder löschen',
-    'cook.s3.p1': 'Sie können Cookies jederzeit über die Einstellungen Ihres Browsers (Chrome, Safari, Firefox oder Edge) blockieren oder löschen. Bitte beachten Sie, dass das Blockieren von Drittanbieter-Cookies die Anzeige der interaktiven Google-Maps-Karte beeinträchtigen kann; unseren Standort erreichen Sie jedoch weiterhin über den direkten Link.'
+    'cook.s3.p1': 'Sie können Cookies jederzeit über die Einstellungen Ihres Browsers (Chrome, Safari, Firefox oder Edge) blockieren oder löschen. Bitte beachten Sie, dass das Blockieren von Drittanbieter-Cookies die Anzeige der interaktiven Google-Maps-Karte beeinträchtigen kann; unseren Standort erreichen Sie jedoch weiterhin über den direkten Link.',
+
+    /* Preloader — Weight Sweep */
+    'preloader.about': 'ÜBER UNS',
+    'preloader.aboutMe': 'ÜBER MICH',
+    'preloader.work': 'UNSERE ARBEIT',
+    'preloader.contact': 'KONTAKT',
+    'preloader.appPrefix': 'UNSERE'
   };
 })();

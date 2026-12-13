@@ -1,0 +1,90 @@
+---
+interface Props {
+  initialSection?: 'auto' | 'inicio' | 'sobre-nosotros' | 'nuestro-trabajo' | 'contacto' | 'nuestra-app' | 'sobre-mi';
+}
+
+const { initialSection = 'auto' } = Astro.props;
+
+const variant =
+  initialSection === 'nuestra-app' ||
+  initialSection === 'sobre-nosotros' ||
+  initialSection === 'nuestro-trabajo' ||
+  initialSection === 'contacto' ||
+  initialSection === 'sobre-mi'
+    ? 'section'
+    : 'inicio';
+
+const ariaLabelMap: Record<NonNullable<Props['initialSection']>, string> = {
+  auto: 'Studio Nº 12 — B.B.Studio',
+  inicio: 'Studio Nº 12 — B.B.Studio',
+  'sobre-nosotros': 'Studio Nº 12 — Sobre Nosotros',
+  'nuestro-trabajo': 'Studio Nº 12 — Nuestro Trabajo',
+  contacto: 'Studio Nº 12 — Contacto',
+  'nuestra-app': 'Studio Nº 12 — Nuestra App',
+  'sobre-mi': 'Studio Nº 12 — Sobre Mí',
+};
+
+const ariaLabel = ariaLabelMap[initialSection];
+const ticks = Array.from({ length: 41 }, (_, i) => i);
+---
+
+<div
+  id="wsp-preloader"
+  class="wsp-root"
+  data-active="false"
+  data-initial-section={initialSection}
+  data-variant={variant}
+>
+  <div
+    id="wsp-gate"
+    class="wsp-gate"
+    data-phase="load"
+    data-loop="false"
+    role="progressbar"
+    aria-label={ariaLabel}
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+  >
+    <div class="wsp-hud" aria-hidden="true">
+      <span class="wsp-hud-left">STUDIO Nº <span class="wsp-accent">12</span></span>
+      <span class="wsp-hud-right">
+        <span class="wsp-hud-right-label">BY GUS</span>
+        <span id="wsp-sync-val" class="wsp-hud-right-val">000</span>
+      </span>
+    </div>
+    <div class="wsp-rule" aria-hidden="true"></div>
+
+    <div class="wsp-foot" aria-hidden="true">
+      <div class="wsp-brand-wrap">
+        <span class="wsp-loading-tag">Loading</span>
+        <span class="wsp-brand">B.B.Studio</span>
+      </div>
+      <div id="wsp-rail" class="wsp-rail">
+        {ticks.map((i) => (
+          <i class="wsp-tick" data-major={String(i % 10 === 0)} data-on="false"></i>
+        ))}
+      </div>
+    </div>
+
+    <p id="wsp-count" class="wsp-count" aria-hidden="true">000</p>
+
+    <div class="wsp-panel" aria-hidden="true">
+      <p id="wsp-line" class="wsp-line">
+        {initialSection === 'nuestra-app' ? (
+          <>NUESTRA <span class="wsp-app-word">APP</span></>
+        ) : initialSection === 'sobre-nosotros' ? (
+          <>SOBRE NOSOTROS</>
+        ) : initialSection === 'nuestro-trabajo' ? (
+          <>NUESTRO TRABAJO</>
+        ) : initialSection === 'contacto' ? (
+          <>CONTACTO</>
+        ) : initialSection === 'sobre-mi' ? (
+          <>SOBRE MÍ</>
+        ) : (
+          <><span class="wsp-init-red">B</span>LESSED <span class="wsp-init-red">B</span>ARBER <span class="wsp-init-blue">S</span>TUDIO</>
+        )}
+      </p>
+    </div>
+  </div>
+</div>

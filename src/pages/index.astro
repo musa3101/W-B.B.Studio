@@ -1,4 +1,5 @@
 ---
+import WeightSweepPreloader from '../components/WeightSweepPreloader.astro';
 ---
 <!DOCTYPE html>
 <html lang="es" data-i18n-page="home">
@@ -16,24 +17,43 @@
         var cur = (p === '' || p === '/index') ? '/' : p;
         var targetY = 0;
 
-        var pending = sessionStorage.getItem('p7_nav_restore') === '1' || Boolean(sessionStorage.getItem('p7_nav_in_subpage'));
-        if (pending) {
-          var raw = sessionStorage.getItem('p7_nav_origin');
-          if (raw) {
-            var origin = JSON.parse(raw);
-            if (origin && (origin.file === cur || origin.file === 'index.html')) {
-              targetY = Number(origin.scrollY) || 0;
+        var navEntry = performance && typeof performance.getEntriesByType === 'function' ? performance.getEntriesByType('navigation')[0] : null;
+        var isReload = Boolean(navEntry && navEntry.type === 'reload');
+        var hash = (window.location.hash || '').trim().toLowerCase();
+        var hasSectionHash = /^#(inicio|sobre-nosotros|nuestro-trabajo|contacto|reserva|descarga-app)$/.test(hash);
+        var hasNonInicioHash = hasSectionHash && hash !== '#inicio';
+        var explicitBack = sessionStorage.getItem('p7_nav_restore') === '1';
+        var pending = explicitBack || (!hasSectionHash && Boolean(sessionStorage.getItem('p7_nav_in_subpage')));
+        var activeSection = sessionStorage.getItem('p7_active_section') || sessionStorage.getItem('p7_reload_section') || '';
+        var reloadY = Number(sessionStorage.getItem('p7_reload_scrollY') || 0);
+        var reloadOutsideInicio = isReload && ((activeSection && activeSection !== 'inicio') || reloadY > 280 || hasNonInicioHash);
+
+        if (pending || reloadOutsideInicio) {
+          window.__wspSkipBoot = true;
+          if (pending) {
+            var raw = sessionStorage.getItem('p7_nav_origin');
+            if (raw) {
+              var origin = JSON.parse(raw);
+              if (origin && (origin.file === cur || origin.file === 'index.html')) {
+                targetY = Number(origin.scrollY) || 0;
+              }
             }
+          } else if (reloadY > 0) {
+            targetY = reloadY;
+          }
+          if (targetY > 0) {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            document.documentElement.style.visibility = 'hidden';
+            setTimeout(function () { document.documentElement.style.visibility = ''; }, 900);
           }
         } else {
-          var reloadY = Number(sessionStorage.getItem('p7_reload_scrollY') || 0);
-          if (reloadY > 0) targetY = reloadY;
-        }
-
-        if (targetY > 0) {
-          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-          document.documentElement.style.visibility = 'hidden';
-          setTimeout(function () { document.documentElement.style.visibility = ''; }, 900);
+          document.documentElement.classList.add('wsp-boot-active', 'wsp-scroll-locked');
+          if (!hasNonInicioHash) {
+            window.__wspHeroVideoLocked = true;
+          }
+          if (reloadY > 0 && 'scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+          }
         }
       } catch (_) {}
     })();
@@ -70,9 +90,15 @@
   <link rel="dns-prefetch" href="https://maps.googleapis.com">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/clash-grotesk-700.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-100-900-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-500-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chillax-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/comico-400.woff2" crossorigin>
 
   <!-- Hojas de estilo -->
-  <link rel="stylesheet" href="/assets/css/fonts.css?v=20261212b">
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=20261213a">
+  <link rel="stylesheet" href="/assets/css/preloader.css?v=20261213a">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261212g">
   <link rel="stylesheet" href="/assets/css/hero-triptico.css?v=20261212a">
   <link rel="stylesheet" href="/assets/css/sections.css?v=20261212a">
@@ -126,6 +152,8 @@
   </script>
 </head>
 <body>
+
+<WeightSweepPreloader initialSection="auto" />
 
 <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
 
@@ -438,7 +466,6 @@
       <video
         id="hero-video"
         class="hero-video"
-        autoplay
         loop
         muted
         playsinline
@@ -505,25 +532,21 @@
           v.appendChild(s);
         });
         v.load();
-        var p = v.play();
-        if (p && typeof p.catch === 'function') {
-          v._initialPlayPromise = p;
-          p.catch(function () {});
+        if (!window.__wspHeroVideoLocked) {
+          v.setAttribute('autoplay', '');
+          var p = v.play();
+          if (p && typeof p.catch === 'function') {
+            v._initialPlayPromise = p;
+            p.catch(function () {});
+          }
         }
       })();
     </script>
   </div>
 
-  <!-- Bloque inferior centrado y limpio: título sencillo + botón Reservar cita con Liquid Glass -->
+  <!-- Bloque inferior centrado y limpio: título SEO en Clash Grotesk (sin botón CTA) -->
   <div class="hero-bottom-overlay">
-    <h1 class="hero-simple-title" data-i18n="hero.title">Precisión en cada corte</h1>
-    <a href="#reserva" class="liquid-glass-btn">
-      <span class="liquid-glass-surface" aria-hidden="true"></span>
-      <span class="liquid-glass-blur" aria-hidden="true"></span>
-      <span class="liquid-glass-label">
-        <span data-i18n="hero.cta">Reservar cita</span>
-      </span>
-    </a>
+    <h1 class="hero-simple-title" data-i18n="hero.title">Barbería en Palma de Mallorca</h1>
   </div>
 </section>
 
@@ -574,7 +597,7 @@
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
         <span class="p7-ribbon-item">PALMA DE MALLORCA</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
-        <span class="p7-ribbon-item" data-i18n="ribbon.nearPlaza">A 2 MIN DE PLAZA ESPAÑA</span>
+        <span class="p7-ribbon-item" data-i18n="ribbon.nearPlaza">4 MIN DE PLAZA DE ESPAÑA</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
         <span class="p7-ribbon-item">★ 5.0 BOOKSY</span>
         <span class="p7-ribbon-sep" aria-hidden="true">✦</span>
@@ -1959,16 +1982,17 @@
   <div id="legal-body" class="dialog-body"></div>
 </dialog>
 
-<script is:inline defer src="/assets/js/i18n/es.js?v=20261212b"></script>
-<script is:inline defer src="/assets/js/i18n/en.js?v=20261212a"></script>
-<script is:inline defer src="/assets/js/i18n/de.js?v=20261212a"></script>
+<script is:inline defer src="/assets/js/i18n/es.js?v=20261213a"></script>
+<script is:inline defer src="/assets/js/i18n/en.js?v=20261213a"></script>
+<script is:inline defer src="/assets/js/i18n/de.js?v=20261213a"></script>
 <script is:inline defer src="/assets/js/i18n/engine.js?v=20261212a"></script>
-<script is:inline defer src="/assets/js/nav-memory.js?v=20261212astro5"></script>
+<script is:inline defer src="/assets/js/preloader.js?v=20261213c"></script>
+<script is:inline defer src="/assets/js/nav-memory.js?v=20261213b"></script>
 <script is:inline defer src="/assets/js/header.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/cinta.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/footer.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/sobre-carousel.js?v=20261212a"></script>
-<script is:inline defer src="/assets/js/site.js?v=20261212a"></script>
+<script is:inline defer src="/assets/js/site.js?v=20261213a"></script>
 <script is:inline defer src="/assets/js/trabajo.js?v=20261212a"></script>
 <script is:inline defer src="/assets/js/contacto.js?v=20261212a"></script>
 </body>

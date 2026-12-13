@@ -1,4 +1,4 @@
-# ROADMAP — Blessed Barber Studio (`W-B.B.Studio`, Astro) · Progreso: ~98 %
+# ROADMAP — Blessed Barber Studio (`W-B.B.Studio`, Astro) · Progreso: ~99 %
 
 ## Completado
 - [x] Diseño completo y aprobado en Móvil, iPad y Ordenador.
@@ -9,8 +9,10 @@
 - [x] Menú StaggeredMenu pulido (rojo `#E1061B`, `1.`–`4.` delante, sin velo azul al cerrar).
 - [x] Safari iOS: gesto atrás y recarga en sección sin saltos (`nav-memory.js`).
 - [x] Mapa optimizado (`preconnect` + `loading="eager"`) y Lighthouse `97/100` Móvil · `99/100` Ordenador.
+- [x] Traducción 100 % en **ES / EN / DE** (`404` claves en paridad) verificada en Chrome real sobre las 9 páginas.
+- [x] Cinta roja de portada actualizada con `A 2 MIN DE PLAZA ESPAÑA` y `CORTES DESDE 14 €` (ES / EN / DE) y desplegada en `main`.
 
 ## Próximos pasos
-- [ ] Conectar dominio propio el lunes y actualizar `canonical`/`og:url`.
+- [ ] **Lunes:** Conectar dominio propio + migrar a **GitHub Pages 24/7** (anti-bloqueos LaLiga, Cloudflare en Solo DNS / Nube Gris) + limpiar `canonical`/`og:url` y textos legales.
 - [ ] Añadir datos fiscales (NIF y razón social) cuando los pase Gustavo.
 - [ ] Integración futura con backend de **Next Tool** en `src/lib/content.ts` (y bio/especialidades de Gustavo si las pasa).

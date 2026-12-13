@@ -77,11 +77,11 @@
 }
 
 .legal-updated {
-  margin: 14px 0 0;
-  font-family: var(--font-accent, 'IBM Plex Mono', monospace);
-  font-size: 0.8125rem;
+  margin: 10px 0 0;
+  font-family: var(--font-sans, 'Switzer', sans-serif);
+  font-size: 0.95rem;
   font-weight: 500;
-  color: rgba(20, 20, 22, 0.74);
+  color: rgba(20, 20, 22, 0.68);
 }
 
 .legal-switcher {
@@ -159,8 +159,15 @@
 
 .legal-section a {
   color: #7A5B1F;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .legal-section a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .legal-section a:hover {
@@ -168,7 +175,37 @@
 }
 
 .legal-foot-nav {
+  display: flex;
+  justify-content: center;
   margin-top: clamp(36px, 5vw, 56px);
-  padding-top: 24px;
+  padding-top: 28px;
   border-top: 1px solid rgba(11, 11, 12, 0.12);
+}
+
+.legal-foot-nav .bbs-back-btn {
+  border: 1.5px solid #E1061B;
+  border-radius: 6px;
+  padding: 9px 32px 9px 56px;
+}
+
+.legal-foot-nav .bbs-back-btn .bbs-back-arrow--before {
+  left: 16px;
+}
+
+.legal-foot-nav .bbs-back-btn .bbs-back-arrow--after {
+  right: 16px;
+}
+
+@media (min-width: 768px) {
+  .legal-foot-nav .bbs-back-btn {
+    padding: 10px 36px 10px 64px;
+  }
+
+  .legal-foot-nav .bbs-back-btn .bbs-back-arrow--before {
+    left: 18px;
+  }
+
+  .legal-foot-nav .bbs-back-btn .bbs-back-arrow--after {
+    right: 18px;
+  }
 }

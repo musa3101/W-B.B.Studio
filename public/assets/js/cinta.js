@@ -38,7 +38,7 @@
     let isHovered = false;
     let rafId = null;
 
-    const baseSpeedPxPerSec = 48; // Velocidad suave y constante (60Hz / 120Hz)
+    const baseSpeedPxPerSec = 64; // Velocidad ágil y constante (60Hz / 120Hz)
 
     window.addEventListener('scroll', () => {
       const dy = window.scrollY - lastScrollY;

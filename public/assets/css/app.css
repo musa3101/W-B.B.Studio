@@ -116,6 +116,18 @@
   color: rgba(232, 229, 223, 0.88);
 }
 
+.app-band-content > .liquid-glass-btn {
+  margin-top: auto;
+  margin-bottom: 54px;
+  min-height: 36px;
+  padding: 0 18px;
+  font-size: 0.78rem;
+}
+
+.app-band-content > .liquid-glass-btn .liquid-glass-surface {
+  border-width: 1px;
+}
+
 .app-band-link {
   display: inline-flex;
   flex-direction: column;
@@ -168,6 +180,18 @@
     max-width: calc(100% - 300px);
     justify-content: space-between;
     gap: 28px;
+  }
+
+  .app-band-content > .liquid-glass-btn {
+    margin-top: 0;
+    margin-bottom: 0;
+    min-height: clamp(42px, 4.5vw, 48px);
+    padding: 0 clamp(20px, 2.5vw, 28px);
+    font-size: clamp(0.8125rem, 1vw, 0.875rem);
+  }
+
+  .app-band-content > .liquid-glass-btn .liquid-glass-surface {
+    border-width: 1.5px;
   }
 
   .app-band-link {

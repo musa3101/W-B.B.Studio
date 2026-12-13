@@ -15,6 +15,10 @@
     'meta.home.ogLocale': 'es_ES',
     'meta.equipo.title': 'Nuestro equipo · Blessed Barber Studio',
     'meta.equipo.desc': 'Conoce a Gustavo y Deiby, los barberos de Blessed Barber Studio en Palma de Mallorca.',
+    'meta.gustavo.title': 'Gustavo Quiñónez · Blessed Barber Studio',
+    'meta.gustavo.desc': 'Conoce a Gustavo Quiñónez en Blessed Barber Studio (Palma de Mallorca) y reserva tu cita online directamente con él.',
+    'meta.gustavoBooking.title': 'Reservar con Gustavo · Blessed Barber Studio',
+    'meta.gustavoBooking.desc': 'Elige cómo reservar tu cita online directamente con Gustavo Quiñónez en Blessed Barber Studio, Palma.',
     'meta.galeria.title': 'Galería · Blessed Barber Studio',
     'meta.galeria.desc': 'Galería completa de cortes y trabajos reales en Blessed Barber Studio, Palma de Mallorca.',
     'meta.prices.title': 'Lista de precios · Blessed Barber Studio',
@@ -69,7 +73,7 @@
 
     /* Hero + Cinta */
     'hero.posterAlt': 'Interior de Blessed Barber Studio en Palma de Mallorca',
-    'hero.title': 'Precisión en cada corte',
+    'hero.title': 'Barbería en Palma de Mallorca',
     'hero.cta': 'Reservar cita',
     'hero.pauseBg': 'Pausar ambiente',
     'hero.playBg': 'Reproducir ambiente',
@@ -77,7 +81,7 @@
     'ribbon.cutBeard': 'CORTE & BARBA',
     'ribbon.rating': 'FADE & ESTILO',
     'ribbon.since': 'L–S 10:00–20:00',
-    'ribbon.nearPlaza': 'A 2 MIN DE PLAZA ESPAÑA',
+    'ribbon.nearPlaza': '4 MIN DE PLAZA DE ESPAÑA',
     'ribbon.fromPrice': 'CORTES DESDE 14 €',
     'ribbon.dye': 'TINTES',
     'ribbon.perms': 'PERMANENTES',
@@ -232,6 +236,7 @@
     'booking.title': 'Reserva tu hora.',
     'booking.desc': 'Elige tu barbero, Gustavo o Deiby, y reserva tu cita online',
     'booking.pageSub': 'Elige tu barbero, Gustavo o Deiby, y reserva tu cita online. Así aseguras tu hora y evitas esperas en el estudio.',
+    'booking.gustavoSub': 'Reserva tu cita online directamente con Gustavo Quiñónez. Así aseguras tu hora y evitas esperas en el estudio.',
     'booking.optionsAria': 'Opciones de reserva',
     'booking.howHeading': '¿Cómo prefieres reservar?',
     'booking.chooseBarber': 'Escoge tu barbero',
@@ -375,6 +380,8 @@
     'team.b2.lt7': 'STYLING',
     'team.b2.dotAria': 'Barbero 2: Deiby Gómez',
     'team.back': 'Volver atrás',
+    'team.gustavo.title': 'Sobre mí',
+    'team.gustavo.webBtn': 'Nuestra web',
 
     /* Página: Galería 3 (galeria.html + galeria3-data.js) */
     'gallery.carouselAria': 'Galería completa de cortes de Blessed Barber Studio',
@@ -446,6 +453,13 @@
     'cook.s2.li2': '<strong>Mapa interactivo (Google Maps):</strong> Al mostrar el mapa incrustado de ubicación en la sección <em>¿Dónde estamos?</em>, Google puede instalar cookies propias o tratar datos técnicos de conexión según su política de privacidad (<a href="https://policies.google.com" target="_blank" rel="noopener noreferrer">policies.google.com</a>).',
     'cook.s2.li3': '<strong>Enlaces externos (reserva online, WhatsApp, Instagram):</strong> Al pulsar en estos botones abandonas nuestra web; dichas plataformas aplican sus propias políticas de cookies.',
     'cook.s3.h2': '3. Cómo desactivar o eliminar las cookies',
-    'cook.s3.p1': 'Puedes bloquear o eliminar las cookies en cualquier momento desde la configuración de tu navegador (Chrome, Safari, Firefox o Edge). Ten en cuenta que bloquear cookies de terceros puede impedir la carga del mapa interactivo de Google Maps, aunque podrás seguir abriendo nuestra ubicación mediante el enlace directo.'
+    'cook.s3.p1': 'Puedes bloquear o eliminar las cookies en cualquier momento desde la configuración de tu navegador (Chrome, Safari, Firefox o Edge). Ten en cuenta que bloquear cookies de terceros puede impedir la carga del mapa interactivo de Google Maps, aunque podrás seguir abriendo nuestra ubicación mediante el enlace directo.',
+
+    /* Preloader — Weight Sweep */
+    'preloader.about': 'SOBRE NOSOTROS',
+    'preloader.aboutMe': 'SOBRE MÍ',
+    'preloader.work': 'NUESTRO TRABAJO',
+    'preloader.contact': 'CONTACTO',
+    'preloader.appPrefix': 'NUESTRA'
   };
 })();

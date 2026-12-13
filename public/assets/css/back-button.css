@@ -90,25 +90,46 @@
   transform-origin: right center;
 }
 
-/* Hover (desktop) y Active (móvil/touch) */
-.bbs-back-btn:hover .bbs-back-label,
-.bbs-back-btn:active .bbs-back-label {
+/* Hover SOLO en dispositivos con ratón (evita el bug de doble toque en iOS Safari) */
+@media (hover: hover) and (pointer: fine) {
+  .bbs-back-btn:hover .bbs-back-label {
+    transform: translateX(-34px);
+  }
+
+  .bbs-back-btn:hover .bbs-back-arrow--before {
+    opacity: 0;
+    transform: translateX(-75%) scaleX(0.1);
+  }
+
+  .bbs-back-btn:hover .bbs-back-arrow--after {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+/* Estado táctil / al pulsar: animación rápida y fluida al primer toque */
+.bbs-back-btn:active .bbs-back-label,
+.bbs-back-btn.is-tapped .bbs-back-label {
+  transition-duration: 0.24s;
   transform: translateX(-34px);
 }
 
-.bbs-back-btn:hover .bbs-back-arrow--before,
-.bbs-back-btn:active .bbs-back-arrow--before {
+.bbs-back-btn:active .bbs-back-arrow--before,
+.bbs-back-btn.is-tapped .bbs-back-arrow--before {
+  transition-duration: 0.22s;
   opacity: 0;
   transform: translateX(-75%) scaleX(0.1);
 }
 
-.bbs-back-btn:hover .bbs-back-arrow--after,
-.bbs-back-btn:active .bbs-back-arrow--after {
+.bbs-back-btn:active .bbs-back-arrow--after,
+.bbs-back-btn.is-tapped .bbs-back-arrow--after {
+  transition-duration: 0.24s;
   opacity: 1;
   transform: translateX(0) scaleX(1);
 }
 
-.bbs-back-btn:active {
+.bbs-back-btn:active,
+.bbs-back-btn.is-tapped {
   transform: scale(0.97);
 }
 
@@ -145,8 +166,14 @@
     right: 8px;
   }
 
-  .bbs-back-btn:hover .bbs-back-label,
-  .bbs-back-btn:active .bbs-back-label {
+  @media (hover: hover) and (pointer: fine) {
+    .bbs-back-btn:hover .bbs-back-label {
+      transform: translateX(-42px);
+    }
+  }
+
+  .bbs-back-btn:active .bbs-back-label,
+  .bbs-back-btn.is-tapped .bbs-back-label {
     transform: translateX(-42px);
   }
 }

@@ -8,7 +8,7 @@
   position: relative;
   width: 100%;
   background: var(--p7-hdr-red, #C1091E);
-  color: #ffffff;
+  color: rgba(253, 253, 252, 0.84);
   overflow: hidden;
   overflow-x: clip;
   padding: clamp(10px, 1.4vw, 15px) 0;
@@ -65,7 +65,7 @@
   font-size: clamp(0.82rem, 1.25vw, 1.02rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: rgba(253, 253, 252, 0.84);
   white-space: nowrap;
   line-height: 1;
 }

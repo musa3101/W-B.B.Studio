@@ -1,4 +1,5 @@
 ---
+import WeightSweepPreloader from '../components/WeightSweepPreloader.astro';
 ---
 <!DOCTYPE html>
 <html lang="es" data-i18n-page="app">
@@ -11,6 +12,16 @@
       content="Instala la aplicación móvil de Blessed Barber Studio en tu iPhone o Android y reserva tus citas en segundos."
     />
     <meta name="theme-color" content="#03045E" />
+    <script is:inline>
+      (function () {
+        var navEntry = performance && typeof performance.getEntriesByType === 'function' ? performance.getEntriesByType('navigation')[0] : null;
+        if (navEntry && navEntry.type === 'reload') {
+          window.__wspSkipBoot = true;
+        } else {
+          document.documentElement.classList.add('wsp-boot-active', 'wsp-scroll-locked');
+        }
+      })();
+    </script>
     <link rel="canonical" href="https://blessedstudio.pages.dev/app\" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -26,7 +37,12 @@
     <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/fonts.css?v=20261212b" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-100-900-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jetbrains-mono-500-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chillax-600.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/comico-400.woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=20261213a" />
+    <link rel="stylesheet" href="/assets/css/preloader.css?v=20261213a" />
     <link rel="stylesheet" href="/assets/css/site.css?v=20261212a" />
     <link rel="stylesheet" href="/assets/css/header.css?v=20261212d" />
     <link rel="stylesheet" href="/assets/css/sobre.css?v=20261212a" />
@@ -37,6 +53,7 @@
     <link rel="stylesheet" href="/assets/css/back-button.css?v=20261212a" />
 </head>
   <body class="app-page">
+    <WeightSweepPreloader initialSection="nuestra-app" />
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Saltar al contenido</a>
 
     <!-- HEADER UNIFICADO BLESSED BARBER STUDIO -->
@@ -707,11 +724,12 @@
       </defs>
     </svg>
 
-    <script is:inline defer src="/assets/js/i18n/es.js?v=20261212a"></script>
-    <script is:inline defer src="/assets/js/i18n/en.js?v=20261212a"></script>
-    <script is:inline defer src="/assets/js/i18n/de.js?v=20261212a"></script>
+    <script is:inline defer src="/assets/js/i18n/es.js?v=20261213a"></script>
+    <script is:inline defer src="/assets/js/i18n/en.js?v=20261213a"></script>
+    <script is:inline defer src="/assets/js/i18n/de.js?v=20261213a"></script>
     <script is:inline defer src="/assets/js/i18n/engine.js?v=20261212a"></script>
-    <script is:inline defer src="/assets/js/nav-memory.js?v=20261212astro3"></script>
+    <script is:inline defer src="/assets/js/preloader.js?v=20261213c"></script>
+    <script is:inline defer src="/assets/js/nav-memory.js?v=20261213b"></script>
     <script is:inline defer src="/assets/js/cinta.js?v=20261212a"></script>
     <script is:inline defer src="/assets/js/header.js?v=20261212a"></script>
     <script is:inline defer src="/assets/js/footer.js?v=20261212a"></script>
