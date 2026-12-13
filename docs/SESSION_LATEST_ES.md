@@ -1,47 +1,63 @@
 # Resumen de la última sesión — 13/12/2026
 
-**Proyecto:** Web oficial de **Blessed Barber Studio** (barbería de Gustavo, Palma de Mallorca), hecha con **Astro** (web estática).
+**Proyecto:** Web oficial de **Blessed Barber Studio** (barbería de Gustavo, Palma de Mallorca), hecha con **Astro** (web estática, `11` páginas).
 **Carpeta oficial:** `/Users/musa/Documents/W-B.B.Studio` (rama `dev` para trabajo, `main` para producción).
 **Repositorio GitHub:** https://github.com/musa3101/W-B.B.Studio
-**Hosting actual:** Cloudflare Pages (`https://bbstudio-y35.pages.dev/` — mañana lunes se comprará el dominio propio y se migrará a **GitHub Pages 24/7** para evitar bloqueos de LaLiga en España).
+**Hosting actual:** Cloudflare Pages (`https://bbstudio-y35.pages.dev/` — pendiente migrar a **GitHub Pages 24/7** en cuanto se compre el dominio propio para evitar bloqueos de LaLiga).
 
 ---
 
 ## Qué se ha hecho hoy
-1. **Traducción 100 % verificada en `ES / EN / DE` (`404` claves en paridad exacta):**
-   - Sincronizados y pulidos [es.js](file:///Users/musa/Documents/W-B.B.Studio/public/assets/js/i18n/es.js), [en.js](file:///Users/musa/Documents/W-B.B.Studio/public/assets/js/i18n/en.js) y [de.js](file:///Users/musa/Documents/W-B.B.Studio/public/assets/js/i18n/de.js) (incluyendo textos legales completos, ajuste `Dos barberos, diferentes estilos.` y corrección de textos antiguos en inglés y alemán).
-   - Añadido el botón **`DE`** en los selectores de idioma de menú móvil y *Curved Menu* en las 9 páginas.
-   - Añadidos atributos `data-i18n` / `data-i18n-attr` en el botón móvil `Atrás` (8 subpáginas), cinta editorial de portada, círculos SVG de `/equipo` y cinta/mockups/galería de `/app`.
-   - Adaptados [cinta.js](file:///Users/musa/Documents/W-B.B.Studio/public/assets/js/cinta.js) y [header.js](file:///Users/musa/Documents/W-B.B.Studio/public/assets/js/header.js) al evento `p7:langchange`.
-   - Verificado en **Chrome headless real** sobre las 9 páginas en `ES`, `EN` y `DE`: `0` errores de consola, `0` errores HTTP y 100 % del contenido traducido.
-2. **Nueva cinta roja entre *Inicio* y *Sobre nosotros* (`index.astro` + `es/en/de.js`):**
-   - Dejada en formato limpio (**Marca + Prueba social/Precio + Eslogan**, sin lista de servicios):
-     `BLESSED STUDIO ✦ EST. 2020 ✦ PALMA DE MALLORCA ✦ A 2 MIN DE PLAZA ESPAÑA ✦ ★ 5.0 BOOKSY ✦ CORTES DESDE 14 € ✦ UN ESTILO PROPIO ✦ A TU MANERA` (traducida también a `EN` y `DE`).
-3. **Mini-merge a producción (`2026-12-13 14:26`, commit `280e806`):**
-   - Subidos a `main` y desplegados en Cloudflare Pages mediante `scripts/mini-merge.sh` los 14 archivos de la traducción 100 % `ES/EN/DE` y la nueva cinta.
-4. **Planificación de migración Anti-Bloqueos LaLiga (Cloudflare Pages → GitHub Pages):**
-   - Analizado el proyecto para servir 24/7 desde **GitHub Pages (CDN Fastly)**; acordado posponer la ejecución a mañana lunes para hacerlo de una sola vez con el dominio propio en raíz `/`.
+1. **Traducción 100 % verificada en `ES / EN / DE` (`416` claves en paridad exacta):**
+   - Traducción completa de todas las páginas, legales, menús, cinta editorial, botones y loadings en `es.js`, `en.js` y `de.js`.
+2. **Hero SEO y Cinta Editorial roja:**
+   - Eliminado el botón CTA del Hero; nuevo `<h1>` **`Barbería en Palma de Mallorca`** en **Clash Grotesk** local, fluido y en crema suave para respetar el protagonismo del vídeo B/N.
+   - Cinta roja actualizada a **`4 MIN DE PLAZA DE ESPAÑA`** y `CORTES DESDE 14 €`, velocidad `64 px/s` y blanco suavizado.
+3. **Pulido general de UI móvil, legales y navegación:**
+   - Menú: botón `DE` en amarillo `#FFD100` (efecto bandera `ES · EN · DE`).
+   - Footer: iniciales `B` y `A` de `BLESSED APP` en amarillo suave con brillo sutil; créditos `by MYNEXT` alineados en paralelo; **nieve estacional automática** en `footer.js` (activa del 1 nov al último día de feb, apagada de marzo a octubre con `?snow=0`/`?snow=1` para pruebas).
+   - Sección «Descarga nuestra app» en portada: botón `Blessed App →` más compacto y fino en móvil con aire negro limpio sin pisar el mockup del iPhone.
+   - FAQ: subtítulo en *Sentient* cursiva cálida con mayor margen en móvil, preguntas más ligeras y flechas en rojo `#E1061B`.
+   - Legales (`aviso-legal`, `privacidad`, `cookies`): eliminados kicker, «Atrás» superior y pestañas; subtítulo en `Switzer`; sin subrayado en móvil; botón «Atrás» inferior centrado, rectangular con borde rojo `#E1061B` y arreglado el doble toque en iOS Safari (navega al primer toque tras `240ms`).
+   - Lista de precios (`/precios`): botón inferior **«¿Reservamos una cita?»** redirige directo a `/reservar`.
+4. **Flujo exclusivo QR / Linktree para Gustavo:**
+   - Creadas `/equipo/gustavo` (*Sobre mí* estático en fuente local **Comico** amarilla `#FCD116`, con botón inferior *Nuestra web* → `/`) y `/equipo/gustavo/reservar` (reserva en 1 toque directa a Setmore y Booksy de Gustavo), dejando `/equipo` intacto.
+5. **Sistema completo de Loadings (`Weight Sweep Preloader`) + Vídeo Hero sincronizado:**
+   - Integrados los **5 loadings** (`01-inicio` a `05-descarga-nuestra-app`) + mini loading QR `SOBRE MÍ` para Gustavo, con fuentes locales precargadas (`Inter Tight` variable, `JetBrains Mono`, `Chillax`, `Comico`), modo real sin loop y multiidioma `ES / EN / DE`.
+   - `01-inicio` mantiene `6,5 s`; `02`–`05` y `SOBRE MÍ` optimizados a **`~3,3 s`** ágiles y nítidos.
+   - **Recarga inteligente sin pesadez:** `01-inicio` solo salta al entrar por primera vez o recargar arriba en Inicio; recargar en *Sobre nosotros*, *Nuestro trabajo*, *Contacto*, *Descarga nuestra app* o `/app` recarga directo en su sitio sin repetir loading.
+   - **Vídeo Hero sincronizado:** se precarga en segundo plano durante `01-inicio` retenido en `0:00` y arranca solo en autoplay al levantarse el telón negro manteniendo su bucle infinito.
+6. **Higiene del repositorio:** añadida la carpeta `Borrador/` a `.gitignore` para mantenerla local sin subirla nunca a GitHub.
+
+### Mini-merges a producción (`main`) realizados hoy
+- `2026-12-13 14:26` · commit `280e806` — Traducción 100 % `ES/EN/DE` + cinta editorial con Plaza de España y desde 14 €.
+- `2026-12-13 20:38` · commit `d0cc725` — 5 loadings *Weight Sweep* + vídeo Hero sincronizado + flujo QR Gustavo + ajustes mobile UI + nieve estacional + `.gitignore`.
+- `2026-12-13 20:48` · commit `8dbd076` — Botón compacto *Blessed App* en móvil sin pisar mockup + loadings `02`–`05` ágiles (`~3,3 s`).
+
+---
 
 ## Archivos modificados hoy
-- `public/assets/js/cinta.js`, `public/assets/js/header.js`
-- `public/assets/js/i18n/es.js`, `public/assets/js/i18n/en.js`, `public/assets/js/i18n/de.js`
-- `src/pages/index.astro`, `src/pages/equipo.astro`, `src/pages/galeria.astro`, `src/pages/precios.astro`, `src/pages/reservar.astro`, `src/pages/app.astro`, `src/pages/aviso-legal.astro`, `src/pages/privacidad.astro`, `src/pages/cookies.astro`
-- `docs/SESSION_LATEST_ES.md`, `docs/ROADMAP.md`
+- **Configuración y docs:** `.gitignore`, `docs/SESSION_LATEST_ES.md`, `docs/ROADMAP.md`
+- **Componentes y páginas Astro:** `src/components/WeightSweepPreloader.astro`, `src/pages/index.astro`, `src/pages/app.astro`, `src/pages/equipo.astro`, `src/pages/equipo/gustavo.astro`, `src/pages/equipo/gustavo/reservar.astro`, `src/pages/precios.astro`, `src/pages/galeria.astro`, `src/pages/reservar.astro`, `src/pages/aviso-legal.astro`, `src/pages/privacidad.astro`, `src/pages/cookies.astro`
+- **Estilos CSS:** `fonts.css`, `site.css`, `header.css`, `cinta.css`, `contacto.css`, `app.css`, `footer.css`, `legal.css`, `back-button.css`, `preloader.css`
+- **Scripts JS e i18n:** `site.js`, `nav-memory.js`, `header.js`, `cinta.js`, `footer.js`, `preloader.js`, `i18n/{es,en,de}.js`
+- **Fuentes locales nuevas (`.woff2`):** `clash-grotesk-{600,700}`, `comico-400`, `inter-tight-100-900-{latin,latin-ext}`, `jetbrains-mono-500-{latin,latin-ext}`, `chillax-{400,500,600,700}`
 
 ## Problemas solucionados
-- Textos que se quedaban en español al cambiar de idioma (botón móvil `Atrás`, cintas, mockups y galería de `/app`, círculos SVG de `/equipo`).
-- 17 claves faltantes y textos desactualizados en `de.js` y `en.js`.
-- Desajuste de ancho en el bucle de `cinta.js` al cambiar de idioma y ausencia del botón `DE` en menús móviles.
+- Doble toque en iOS Safari sobre `.bbs-back-btn` causado por `:hover` en pantallas táctiles.
+- Solapamiento del botón `Blessed App →` sobre el mockup móvil causado por mayor especificidad de `action-button.css`.
+- Vídeo del Hero empezando ya avanzado detrás del telón de `01-inicio`.
+- Disparo no deseado de `01-inicio` y hashes pegajosos al recargar estando en otras secciones de `/`.
+- Desajuste de `data-variant` en `preloader.js` para las variantes `02`–`05` en portada.
 
 ## Qué queda pendiente
-- **Dominio propio + Migración a GitHub Pages 24/7 (mañana lunes):**
-  - Configurar `astro.config.mjs` (`site` con el dominio definitivo + `redirects` para `/secciones/*`), crear `public/CNAME` y `public/.nojekyll`, y crear `.github/workflows/deploy.yml` (Node 22+).
+- **Dominio propio + Migración a GitHub Pages 24/7 (anti-bloqueos LaLiga):**
+  - Configurar `astro.config.mjs` (`site` con el dominio definitivo), crear `public/CNAME`, `public/.nojekyll` y `.github/workflows/deploy.yml` (Node 22+).
   - Configurar Cloudflare DNS estrictamente en modo **Solo DNS (Nube Gris)** apuntando a GitHub Pages + activar **Enforce HTTPS**.
-  - Limpiar `canonical`, `og:url`, `og:image`, `twitter:image` y `JSON-LD` en las 9 páginas (eliminando las barras invertidas `\` sobrantes en las 8 subpáginas y corrigiendo los OG de `precios.astro` y `reservar.astro`) + actualizar mención de alojamiento en textos legales (`Cloudflare Pages` → `GitHub Pages`).
-  - Verificar todo en navegador real antes de hacer el merge a `main`.
+  - Actualizar `canonical`, `og:url`, `og:image`, `twitter:image`, `JSON-LD` y mención de alojamiento en textos legales en las `11` páginas.
 - **Datos fiscales** (`NIF` y `Razón social`) de Gustavo en `src/data/negocio.ts`, páginas legales e `i18n`.
-- **Futuro:** conectar el backend de **Next Tool** en `src/lib/content.ts` (y valorar un segundo banner de servicios si se desea más adelante).
+- **Futuro:** conectar el backend de **Next Tool** en `src/lib/content.ts`.
 
-## Recomendado para la próxima sesión (lunes)
-1. Con el dominio propio ya comprado, ejecutar de una sola vez la **migración Cloudflare Pages → GitHub Pages 24/7** (con Cloudflare en Solo DNS / Nube Gris), limpiar los meta tags/textos legales y verificar en navegador real.
-2. Introducir los datos fiscales definitivos de Gustavo si ya los ha facilitado.
+## Recomendado para la próxima sesión
+1. Con el dominio propio comprado, ejecutar la **migración Cloudflare Pages → GitHub Pages 24/7** (Cloudflare en Solo DNS / Nube Gris), actualizar meta tags/URLs definitivas y verificar todo en navegador real.
+2. Completar los datos fiscales definitivos de Gustavo si ya están disponibles.
