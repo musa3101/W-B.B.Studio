@@ -1216,8 +1216,9 @@
   transition: color 200ms ease, opacity 200ms ease, transform 180ms ease, text-shadow 200ms ease;
 }
 
-/* Bandera de España: ES (Amarillo) · EN (Rojo) */
-.p7-sm-lang[data-lang="es"] {
+/* Bandera de España: ES (Amarillo) · EN (Rojo) · DE (Amarillo) */
+.p7-sm-lang[data-lang="es"],
+.p7-sm-lang[data-lang="de"] {
   color: #FFD100;
 }
 
@@ -1235,7 +1236,9 @@
 }
 
 .p7-sm-lang[data-lang="es"].is-active,
-.p7-sm-lang[data-lang="es"][aria-current="true"] {
+.p7-sm-lang[data-lang="es"][aria-current="true"],
+.p7-sm-lang[data-lang="de"].is-active,
+.p7-sm-lang[data-lang="de"][aria-current="true"] {
   text-shadow: 0 0 14px rgba(255, 209, 0, 0.38);
 }
 

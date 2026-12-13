@@ -848,16 +848,17 @@ a {
 
 .hero-simple-title {
   margin: 0;
-  font-family: var(--font-display, 'Fraunces', Georgia, serif);
-  font-size: clamp(2.1rem, 4.9vw, 3.25rem);
+  font-family: 'Clash Grotesk', var(--font-sans, 'Switzer', sans-serif);
+  font-size: clamp(2.15rem, 1.1rem + 4.4vw, 4.6rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.72);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: rgba(246, 247, 232, 0.68);
   text-wrap: balance;
+  max-width: 15ch;
   text-shadow:
-    0 2px 14px rgba(6, 17, 38, 0.82),
-    0 1px 3px rgba(0, 0, 0, 0.75);
+    0 2px 14px rgba(6, 17, 38, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.50);
 }
 
 .hero-simple-btn {

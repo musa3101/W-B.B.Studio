@@ -29,21 +29,97 @@
   const isSubpage = (p) => SUBPAGES.includes(getSlug(p));
   const cur = normalizePath(window.location.pathname);
 
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('[data-nav-back].is-tapped, [data-nav-back][data-navigating]').forEach((el) => {
+      el.classList.remove('is-tapped');
+      delete el.dataset.navigating;
+    });
+  });
+
   if (isSubpage(cur)) {
     try {
       sessionStorage.setItem(SUBPAGE_KEY, getSlug(cur));
     } catch (_) {}
   }
 
-  /* 0. Rastrear scrollY real en portada (inmune a position:fixed del drawer móvil y smooth-scroll de iOS) */
+  /* 0. Rastrear scrollY y sección activa en tiempo real en portada (inmune a position:fixed y Safari iOS) */
   let lastKnownScrollY = Math.round(window.scrollY || window.pageYOffset || 0);
+  const getDocTop = (el) => {
+    let top = 0;
+    let node = el;
+    while (node) {
+      top += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+    return top;
+  };
+
+  const detectSectionAtY = (y) => {
+    const probeY = y + Math.round((window.innerHeight || 700) * 0.35);
+    const sections = [
+      ['descarga-app', 'nuestra-app'],
+      ['contacto', 'contacto'],
+      ['nuestro-trabajo', 'nuestro-trabajo'],
+      ['sobre-nosotros', 'sobre-nosotros'],
+    ];
+    for (const [id, key] of sections) {
+      const el = document.getElementById(id);
+      if (el && probeY >= getDocTop(el)) {
+        return key;
+      }
+    }
+    return 'inicio';
+  };
+
+  const persistReloadState = (y) => {
+    try {
+      const cleanY = Math.max(0, Math.round(y || 0));
+      const sec = cleanY > 0 ? detectSectionAtY(cleanY) : 'inicio';
+      if (cleanY > 0) {
+        sessionStorage.setItem(RELOAD_KEY, String(cleanY));
+      } else {
+        sessionStorage.removeItem(RELOAD_KEY);
+      }
+      sessionStorage.setItem('p7_active_section', sec);
+      sessionStorage.setItem('p7_reload_section', sec);
+    } catch (_) {}
+  };
+
   if (cur === '/') {
+    let scrollTrackRaf = 0;
     window.addEventListener(
       'scroll',
       () => {
         if (document.body && document.body.style.position === 'fixed') return;
+        if (document.documentElement.classList.contains('wsp-scroll-locked')) return;
         const y = Math.round(window.scrollY || window.pageYOffset || 0);
         if (y >= 0) lastKnownScrollY = y;
+        if (!scrollTrackRaf) {
+          scrollTrackRaf = requestAnimationFrame(() => {
+            scrollTrackRaf = 0;
+            persistReloadState(lastKnownScrollY);
+            /* Limpiar cualquier hash de sección pegajoso si el usuario se desplazó a otra sección */
+            const currentHash = (window.location.hash || '').trim().toLowerCase();
+            if (/^#(inicio|sobre-nosotros|nuestro-trabajo|contacto|reserva|descarga-app)$/.test(currentHash)) {
+              const secNow = lastKnownScrollY > 0 ? detectSectionAtY(lastKnownScrollY) : 'inicio';
+              const hashSec =
+                currentHash === '#inicio'
+                  ? 'inicio'
+                  : currentHash === '#sobre-nosotros'
+                    ? 'sobre-nosotros'
+                    : currentHash === '#nuestro-trabajo'
+                      ? 'nuestro-trabajo'
+                      : currentHash === '#descarga-app'
+                        ? 'nuestra-app'
+                        : 'contacto';
+              if (secNow !== hashSec) {
+                try {
+                  history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+                } catch (_) {}
+              }
+            }
+          });
+        }
       },
       { passive: true }
     );
@@ -74,8 +150,24 @@
 
   const restoreIfPending = () => {
     try {
+      const navEntry =
+        performance && typeof performance.getEntriesByType === 'function'
+          ? performance.getEntriesByType('navigation')[0]
+          : null;
+      const isReload = Boolean(navEntry && navEntry.type === 'reload');
+      const hasSectionHash = /^#(inicio|sobre-nosotros|nuestro-trabajo|contacto|reserva|descarga-app)$/i.test(
+        (window.location.hash || '').trim()
+      );
+      const isExplicitBack = sessionStorage.getItem(RESTORE_KEY) === '1';
+      if (hasSectionHash && !isExplicitBack && !isReload) {
+        sessionStorage.removeItem(SUBPAGE_KEY);
+        sessionStorage.removeItem(RELOAD_KEY);
+        revealPage();
+        return;
+      }
+
       const fromSubpage = sessionStorage.getItem(SUBPAGE_KEY);
-      const isPending = sessionStorage.getItem(RESTORE_KEY) === '1' || Boolean(fromSubpage);
+      const isPending = isExplicitBack || Boolean(fromSubpage);
 
       if (isPending) {
         sessionStorage.removeItem(RELOAD_KEY);
@@ -88,12 +180,14 @@
         }
         sessionStorage.removeItem(RESTORE_KEY);
         sessionStorage.removeItem(SUBPAGE_KEY);
-      } else {
+      } else if (window.__wspSkipBoot === true) {
         const reloadY = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
         if (reloadY > 0) {
           pendingTargetY = reloadY;
           sessionStorage.removeItem(RELOAD_KEY);
         }
+      } else {
+        sessionStorage.removeItem(RELOAD_KEY);
       }
 
       if (pendingTargetY === null) {
@@ -139,19 +233,15 @@
       restoreIfPending();
     });
 
-    // Guardar scroll real al recargar o salir para evitar salto desde Inicio en Safari
-    window.addEventListener('pagehide', () => {
+    // Guardar scroll real y sección activa al recargar o salir para evitar salto desde Inicio en Safari
+    const saveStateOnLeave = () => {
       try {
-        const currentY =
-          document.body && document.body.style.position === 'fixed' && document.body.style.top
-            ? Math.abs(parseInt(document.body.style.top, 10)) || lastKnownScrollY
-            : Math.round(window.scrollY || window.pageYOffset || 0) || lastKnownScrollY;
+        const isFixed = Boolean(document.body && document.body.style.position === 'fixed' && document.body.style.top);
+        const currentY = isFixed
+          ? Math.abs(parseInt(document.body.style.top, 10)) || lastKnownScrollY
+          : Math.round(window.scrollY || window.pageYOffset || 0);
 
-        if (currentY > 0) {
-          sessionStorage.setItem(RELOAD_KEY, String(currentY));
-        } else {
-          sessionStorage.removeItem(RELOAD_KEY);
-        }
+        persistReloadState(currentY);
 
         const raw = sessionStorage.getItem(ORIGIN_KEY);
         const origin = raw ? JSON.parse(raw) : null;
@@ -160,13 +250,22 @@
           sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(origin));
         }
       } catch (_) {}
-    });
+    };
+    const cancelPendingRestore = () => {
+      pendingTargetY = null;
+    };
+    window.addEventListener('wheel', cancelPendingRestore, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelPendingRestore, { passive: true, once: true });
+    window.addEventListener('beforeunload', saveStateOnLeave);
+    window.addEventListener('pagehide', saveStateOnLeave);
     window.addEventListener('load', () => {
       restoreIfPending();
+      pendingTargetY = null;
     }, { once: true });
 
     // Scroll suave solo al pulsar enlaces internos (#ancla)
     document.addEventListener('click', (e) => {
+      if (window.__wspHandledHashClick) return;
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
       const hash = a.getAttribute('href');
@@ -186,22 +285,42 @@
     const link = e.target.closest('a[href]');
     if (!link) return;
 
-    // Botón explícito "← Volver atrás"
+    // Botón explícito "← Volver atrás" (reproduce la mini animación y navega al primer toque)
     if (link.hasAttribute('data-nav-back')) {
+      e.preventDefault();
+      if (link.dataset.navigating === '1') return;
+      link.dataset.navigating = '1';
+
+      let targetHref = link.getAttribute('href') || '/';
+      let isOrigin = false;
       try {
         const raw = sessionStorage.getItem(ORIGIN_KEY);
         if (raw) {
           const origin = JSON.parse(raw);
           if (origin && origin.url && origin.url !== window.location.href) {
-            e.preventDefault();
-            sessionStorage.setItem(RESTORE_KEY, '1');
-            sessionStorage.removeItem(SUBPAGE_KEY);
-            window.location.href = origin.url;
-            return;
+            targetHref = origin.url;
+            isOrigin = true;
           }
         }
       } catch (_) {}
-      // Sin origen guardado (entrada directa): deja seguir el href de respaldo (#ancla)
+
+      const navigate = () => {
+        if (isOrigin) {
+          try {
+            sessionStorage.setItem(RESTORE_KEY, '1');
+            sessionStorage.removeItem(SUBPAGE_KEY);
+          } catch (_) {}
+        }
+        window.location.href = targetHref;
+      };
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        navigate();
+      } else {
+        link.classList.add('is-tapped');
+        window.setTimeout(navigate, 240);
+      }
       return;
     }
 

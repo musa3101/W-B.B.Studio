@@ -15,6 +15,10 @@
     'meta.home.ogLocale': 'en_US',
     'meta.equipo.title': 'Our Team · Blessed Barber Studio',
     'meta.equipo.desc': 'Meet Gustavo and Deiby, the barbers behind Blessed Barber Studio in Palma de Mallorca.',
+    'meta.gustavo.title': 'Gustavo Quiñónez · Blessed Barber Studio',
+    'meta.gustavo.desc': 'Meet Gustavo Quiñónez at Blessed Barber Studio in Palma de Mallorca and book your appointment directly with him online.',
+    'meta.gustavoBooking.title': 'Book with Gustavo · Blessed Barber Studio',
+    'meta.gustavoBooking.desc': 'Choose how to book your appointment online directly with Gustavo Quiñónez at Blessed Barber Studio in Palma.',
     'meta.galeria.title': 'Gallery · Blessed Barber Studio',
     'meta.galeria.desc': 'Full gallery of haircuts and real work at Blessed Barber Studio, Palma de Mallorca.',
     'meta.prices.title': 'Price List · Blessed Barber Studio',
@@ -69,7 +73,7 @@
 
     /* Hero + Ribbon */
     'hero.posterAlt': 'Interior of Blessed Barber Studio in Palma de Mallorca',
-    'hero.title': 'Precision in every cut',
+    'hero.title': 'Barbershop in Palma de Mallorca',
     'hero.cta': 'Book a session',
     'hero.pauseBg': 'Pause ambient',
     'hero.playBg': 'Play ambient',
@@ -77,7 +81,7 @@
     'ribbon.cutBeard': 'CUT & BEARD',
     'ribbon.rating': 'FADE & STYLE',
     'ribbon.since': 'MON–SAT 10:00–20:00',
-    'ribbon.nearPlaza': '2 MIN FROM PLAZA ESPAÑA',
+    'ribbon.nearPlaza': '4 MIN FROM PLAZA DE ESPAÑA',
     'ribbon.fromPrice': 'HAIRCUTS FROM €14',
     'ribbon.dye': 'COLORING',
     'ribbon.perms': 'PERMS',
@@ -232,6 +236,7 @@
     'booking.title': 'Book your appointment.',
     'booking.desc': 'Choose your barber, Gustavo or Deiby, and book your appointment online',
     'booking.pageSub': 'Choose your barber, Gustavo or Deiby, and book your appointment online. Lock in your slot and skip the wait at the studio.',
+    'booking.gustavoSub': 'Book your appointment online directly with Gustavo Quiñónez. Lock in your slot and skip the wait at the studio.',
     'booking.optionsAria': 'Booking options',
     'booking.howHeading': 'How would you like to book?',
     'booking.chooseBarber': 'Choose your barber',
@@ -375,6 +380,8 @@
     'team.b2.lt7': 'STYLING',
     'team.b2.dotAria': 'Barber 2: Deiby Gómez',
     'team.back': 'Go back',
+    'team.gustavo.title': 'About me',
+    'team.gustavo.webBtn': 'Our website',
 
     /* Page: Gallery 3 (galeria.html + galeria3-data.js) */
     'gallery.carouselAria': 'Full gallery of cuts from Blessed Barber Studio',
@@ -446,6 +453,13 @@
     'cook.s2.li2': '<strong>Interactive map (Google Maps):</strong> When displaying the embedded location map in the <em>Where to find us</em> section, Google may set its own cookies or process technical connection data in accordance with its privacy policy (<a href="https://policies.google.com" target="_blank" rel="noopener noreferrer">policies.google.com</a>).',
     'cook.s2.li3': '<strong>External links (online booking, WhatsApp, Instagram):</strong> Clicking these buttons takes you off our site; those platforms apply their own cookie policies.',
     'cook.s3.h2': '3. How to Disable or Delete Cookies',
-    'cook.s3.p1': 'You can block or delete cookies at any time through your browser settings (Chrome, Safari, Firefox, or Edge). Please note that blocking third-party cookies may prevent the interactive Google Maps embed from loading, though you can still open our location using the direct directions link.'
+    'cook.s3.p1': 'You can block or delete cookies at any time through your browser settings (Chrome, Safari, Firefox, or Edge). Please note that blocking third-party cookies may prevent the interactive Google Maps embed from loading, though you can still open our location using the direct directions link.',
+
+    /* Preloader — Weight Sweep */
+    'preloader.about': 'ABOUT US',
+    'preloader.aboutMe': 'ABOUT ME',
+    'preloader.work': 'OUR WORK',
+    'preloader.contact': 'CONTACT',
+    'preloader.appPrefix': 'OUR'
   };
 })();

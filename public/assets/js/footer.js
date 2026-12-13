@@ -16,9 +16,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const decorateFooterAppLinks = () => {
+    document.querySelectorAll('.hwf-app-link').forEach((el) => {
+      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      el.setAttribute('aria-label', text);
+      el.innerHTML = text
+        .split(' ')
+        .map((w) => `<span class="hwf-app-init" aria-hidden="true">${w.charAt(0)}</span><span aria-hidden="true">${w.slice(1)}</span>`)
+        .join(' ');
+    });
+  };
+  decorateFooterAppLinks();
+  document.addEventListener('p7:langchange', decorateFooterAppLinks);
+
   if (!root || !canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  const isSnowSeason = () => {
+    try {
+      const override = new URLSearchParams(window.location.search).get('snow');
+      if (override === '1' || override === 'true') return true;
+      if (override === '0' || override === 'false') return false;
+    } catch (_) {}
+    // Temporada automática de nieve: del 1 de noviembre al último día de febrero (nov, dic, ene, feb)
+    const month = new Date().getMonth();
+    return month === 10 || month === 11 || month === 0 || month === 1;
+  };
 
   const config = {
     wordmark: root.dataset.wordmark || 'B.B.Studio',
@@ -27,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     warm: '#AC986C',
     crop: 0.2,
     grain: 0.45,
-    snow: true,
+    snow: isSnowSeason(),
     fontWeight: 700,
     fontFamily: '"General Sans", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif',
   };
