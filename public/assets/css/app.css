@@ -31,8 +31,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 28px;
-  min-height: 410px;
-  padding: 34px 22px 30px;
+  min-height: 430px;
+  padding: 32px 18px 28px;
   background: #0A0909;
   color: #F2EFE9;
   border-radius: 18px;
@@ -57,11 +57,11 @@
 .app-band-visual {
   position: absolute;
   bottom: -14px;
-  right: -6px;
+  right: -20px;
   top: auto;
   transform: none;
   z-index: 1;
-  width: clamp(195px, 54vw, 240px);
+  width: clamp(178px, 49vw, 220px);
   pointer-events: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -116,16 +116,26 @@
   color: rgba(232, 229, 223, 0.88);
 }
 
-.app-band-content > .liquid-glass-btn {
+.app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) {
   margin-top: auto;
-  margin-bottom: 54px;
-  min-height: 36px;
-  padding: 0 18px;
-  font-size: 0.78rem;
+  margin-bottom: 52px;
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
 }
 
-.app-band-content > .liquid-glass-btn .liquid-glass-surface {
+.app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) .liquid-glass-surface {
   border-width: 1px;
+}
+
+.app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) .liquid-glass-label {
+  gap: 6px;
+}
+
+.app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) .liquid-glass-label svg {
+  width: 13px;
+  height: 13px;
 }
 
 .app-band-link {
@@ -182,16 +192,26 @@
     gap: 28px;
   }
 
-  .app-band-content > .liquid-glass-btn {
+  .app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) {
     margin-top: 0;
     margin-bottom: 0;
     min-height: clamp(42px, 4.5vw, 48px);
     padding: 0 clamp(20px, 2.5vw, 28px);
     font-size: clamp(0.8125rem, 1vw, 0.875rem);
+    letter-spacing: 0.04em;
   }
 
-  .app-band-content > .liquid-glass-btn .liquid-glass-surface {
+  .app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) .liquid-glass-surface {
     border-width: 1.5px;
+  }
+
+  .app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) .liquid-glass-label {
+    gap: 8px;
+  }
+
+  .app-band-content > .liquid-glass-btn:not(.liquid-glass-btn--yellow):not([data-nav-back]) .liquid-glass-label svg {
+    width: 16px;
+    height: 16px;
   }
 
   .app-band-link {

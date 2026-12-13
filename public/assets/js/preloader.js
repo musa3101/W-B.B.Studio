@@ -136,6 +136,13 @@
     }
   };
 
+  const SECTION_TIMING = {
+    durationMs: 1400,
+    panelMs: 650,
+    holdMs: 750,
+    liftMs: 500,
+  };
+
   const getSectionConfig = (sectionKey) => {
     const lang = getLang();
     switch (sectionKey) {
@@ -145,6 +152,7 @@
           variant: 'section',
           aria: 'Studio Nº 12 — Sobre Nosotros',
           text: tr('preloader.about', lang),
+          ...SECTION_TIMING,
         };
       case 'nuestro-trabajo':
         return {
@@ -152,6 +160,7 @@
           variant: 'section',
           aria: 'Studio Nº 12 — Nuestro Trabajo',
           text: tr('preloader.work', lang),
+          ...SECTION_TIMING,
         };
       case 'contacto':
         return {
@@ -159,6 +168,7 @@
           variant: 'section',
           aria: 'Studio Nº 12 — Contacto',
           text: tr('preloader.contact', lang),
+          ...SECTION_TIMING,
         };
       case 'sobre-mi':
         return {
@@ -166,9 +176,7 @@
           variant: 'section',
           aria: 'Studio Nº 12 — Sobre Mí',
           text: tr('preloader.aboutMe', lang),
-          durationMs: 1600,
-          panelMs: 650,
-          holdMs: 800,
+          ...SECTION_TIMING,
         };
       case 'nuestra-app':
         return {
@@ -176,6 +184,7 @@
           variant: 'section',
           aria: 'Studio Nº 12 — Nuestra App',
           html: `${escapeHtml(tr('preloader.appPrefix', lang))} <span class="wsp-app-word">APP</span>`,
+          ...SECTION_TIMING,
         };
       case 'inicio':
       default:
@@ -337,6 +346,7 @@
     const runDurationMs = cfg.durationMs || DURATION_MS;
     const runPanelMs = cfg.panelMs || PANEL_MS;
     const runHoldMs = cfg.holdMs || HOLD_MS;
+    const runLiftMs = cfg.liftMs || LIFT_MS;
 
     const tick = (now) => {
       const target = simulated((now - t0) / runDurationMs);
@@ -376,7 +386,7 @@
               if (hv && hv.paused) releaseHeroVideo(false);
             }
             if (typeof onDone === 'function') onDone();
-          }, LIFT_MS);
+          }, runLiftMs);
         }, runPanelMs + runHoldMs);
         return;
       }
