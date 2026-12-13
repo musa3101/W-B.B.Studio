@@ -551,15 +551,23 @@
 
         <!-- Ilustraciones inferiores -->
         <div class="reservar-art-wrap">
-          <img
-            src="/assets/img/opt/blessed/barbero-corte-reserva.jpg"
-            alt=""
-            class="reservar-art-left"
-            aria-hidden="true"
-            width="1024"
-            height="1024"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/assets/img/opt/blessed/barbero-corte-reserva-480w.webp 480w, /assets/img/opt/blessed/barbero-corte-reserva-900w.webp 900w"
+              sizes="(max-width: 1400px) 1px, 320px"
+            />
+            <img
+              src="/assets/img/opt/blessed/barbero-corte-reserva-900w.webp"
+              alt=""
+              class="reservar-art-left"
+              aria-hidden="true"
+              width="900"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <img
             src="/assets/img/opt/blessed/mano-tijeras-reserva.webp"
             alt=""

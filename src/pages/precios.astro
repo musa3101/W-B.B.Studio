@@ -509,13 +509,23 @@
                 }
               </style>
               <div class="precios-cta-bottom">
-                <img
-                  src="/assets/img/opt/blessed/barbero-corte-precios.png"
-                  alt=""
-                  aria-hidden="true"
-                  class="precios-cta-art"
-                  decoding="async"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="/assets/img/opt/blessed/barbero-corte-precios-480w.webp 480w, /assets/img/opt/blessed/barbero-corte-precios-900w.webp 900w"
+                    sizes="(max-width: 639px) 280px, 360px"
+                  />
+                  <img
+                    src="/assets/img/opt/blessed/barbero-corte-precios-900w.webp"
+                    alt=""
+                    aria-hidden="true"
+                    class="precios-cta-art"
+                    width="900"
+                    height="745"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
                 <a href="/reservar" data-i18n="prices.bookQuestion" style="font-family:var(--font-display,'Fraunces',Georgia,serif);font-size:clamp(1.05rem,2.5vw,1.6rem);font-weight:700;font-style:italic;color:#0A0909;text-decoration:underline;text-decoration-color:#C1091E;text-underline-offset:6px;text-decoration-thickness:2px;letter-spacing:-0.01em;">
                   ¿Reservamos una cita?
                 </a>

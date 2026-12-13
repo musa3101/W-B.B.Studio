@@ -23,6 +23,7 @@
   <!-- Preconexión y fuentes oficiales Blessed (Fraunces + IBM Plex Mono + Switzer) -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-600-normal-latin-5b85d9.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/switzer-400-normal-f3531a.woff2" crossorigin>
+  <link rel="preload" as="image" imagesrcset="/assets/img/opt/blessed/trabajo-01-480w.avif 480w, /assets/img/opt/blessed/trabajo-01-900w.avif 900w" imagesizes="(max-width: 640px) 72vw, 420px" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=20261212b" />
   <link rel="stylesheet" href="/assets/css/site.css?v=20261212a" />
   <link rel="stylesheet" href="/assets/css/header.css?v=20261212d" />
@@ -282,7 +283,15 @@
       tabindex="0"
     >
       <div class="stc-stage">
-        <div id="stc-strip" class="stc-strip"></div>
+        <div id="stc-strip" class="stc-strip">
+          <button type="button" class="stc-slide is-active" aria-label="1 de 5: Fade al 0 Moderno" style="transform: translateY(0%) scale(1); z-index: 20;">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/opt/blessed/trabajo-01-480w.avif 480w, /assets/img/opt/blessed/trabajo-01-900w.avif 900w" sizes="(max-width: 640px) 72vw, 420px" />
+              <source type="image/webp" srcset="/assets/img/opt/blessed/trabajo-01-480w.webp 480w, /assets/img/opt/blessed/trabajo-01-900w.webp 900w" sizes="(max-width: 640px) 72vw, 420px" />
+              <img src="/assets/img/opt/blessed/trabajo-01-900w.webp" alt="Fade al 0 Moderno — Blessed Barber Studio" width="900" height="1200" fetchpriority="high" decoding="async" draggable="false" />
+            </picture>
+          </button>
+        </div>
         <div id="stc-titles" class="stc-titles" aria-hidden="true"></div>
       </div>
 
