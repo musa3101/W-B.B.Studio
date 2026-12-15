@@ -45,6 +45,20 @@ document.addEventListener('DOMContentLoaded', () => {
     return month === 10 || month === 11 || month === 0 || month === 1;
   };
 
+  const isChristmasSeason = () => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const override = params.get('christmas') ?? params.get('xmas');
+      if (override === '1' || override === 'true') return true;
+      if (override === '0' || override === 'false') return false;
+    } catch (_) {}
+    // Temporada automática del gorro de Navidad: del 15 de noviembre al 15 de enero (el 15 de enero se quita)
+    const now = new Date();
+    const month = now.getMonth();
+    const day = now.getDate();
+    return (month === 10 && day >= 15) || month === 11 || (month === 0 && day < 15);
+  };
+
   const config = {
     wordmark: root.dataset.wordmark || 'B.B.Studio',
     background: '#0A0909',
@@ -53,9 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
     crop: 0.2,
     grain: 0.45,
     snow: isSnowSeason(),
+    christmas: isChristmasSeason(),
     fontWeight: 700,
     fontFamily: '"General Sans", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif',
   };
+
+  if (config.christmas) {
+    root.classList.add('hwf-christmas');
+  }
 
   const hexToRgb = (hex) => {
     const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((hex || '').trim());
@@ -114,6 +133,21 @@ document.addEventListener('DOMContentLoaded', () => {
   let flakes = [];
   let snowTop = 0;
   let snowDrift = [];
+  let hatSpec = null;
+  let hatAngle = 0;
+  let hatVel = 0;
+  let santaHatReady = false;
+  let santaHatImg = null;
+
+  if (config.christmas) {
+    santaHatImg = new Image();
+    santaHatImg.decoding = 'async';
+    santaHatImg.onload = () => {
+      santaHatReady = true;
+      wake();
+    };
+    santaHatImg.src = '/assets/img/santa-hat.svg?v=20261215b';
+  }
 
   const getResponsiveGap = (width) => {
     if (width < 480) return 3.6;
@@ -147,18 +181,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const word = config.wordmark;
     m.font = `${config.fontWeight} 100px ${config.fontFamily}`;
-    const fit = fitSize(m.measureText(word).width, w * 0.96);
+    const fitRatio = config.christmas ? 0.935 : 0.96;
+    const fit = fitSize(m.measureText(word).width, w * fitRatio);
     m.font = `${config.fontWeight} ${fit}px ${config.fontFamily}`;
     const box = m.measureText(word);
     const cap = box.actualBoundingBoxAscent || fit * 0.72;
     const c = Math.max(0, Math.min(0.6, getResponsiveCrop(w)));
     const scaleY = getResponsiveScaleY(w);
-    snowTop = Math.max(0, h - cap * scaleY * (1 - c) - 56);
+    const baselineY = h - 10 + cap * scaleY * c;
+    snowTop = Math.max(0, h - cap * scaleY * (1 - c) - (config.christmas ? 78 : 56));
 
     m.fillStyle = '#000';
     m.textBaseline = 'alphabetic';
     m.save();
-    m.translate(0, h - 10 + cap * scaleY * c);
+    m.translate(0, baselineY);
     m.scale(1, scaleY);
     const startX = (w - box.width) / 2;
     m.fillText(word, startX, 0);
@@ -177,6 +213,36 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     m.restore();
+
+    if (config.christmas) {
+      const lastO = word.lastIndexOf('o');
+      if (lastO !== -1) {
+        const oOffsetX = m.measureText(word.slice(0, lastO)).width;
+        const oMetrics = m.measureText('o');
+        const oWidth = oMetrics.width;
+        const oAscent = oMetrics.actualBoundingBoxAscent || fit * 0.54;
+        const oTopY = baselineY - oAscent * scaleY;
+        const oCenterX = startX + oOffsetX + oWidth / 2;
+        const hatW = oWidth * 1.12;
+        const hatH = hatW * (190 / 240);
+        // El centro del borde blanco en el SVG (240x190) está en x≈96 (40%), y su base inferior en y≈150 (79%)
+        const rawPivotX = oCenterX + oWidth * 0.04;
+        const maxPivotX = w - hatW * 0.56 - 2;
+        hatSpec = {
+          pivotX: Math.min(rawPivotX, maxPivotX),
+          pivotY: oTopY + oAscent * scaleY * 0.02,
+          w: hatW,
+          h: hatH,
+          anchorX: 0.4,
+          anchorY: 0.78,
+          baseTilt: -0.02,
+        };
+      } else {
+        hatSpec = null;
+      }
+    } else {
+      hatSpec = null;
+    }
     const img = m.getImageData(0, 0, w, h).data;
 
     const gap = Math.max(3, getResponsiveGap(w));
@@ -319,6 +385,42 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.arc(x, y, dots[j + 6], 0, 6.2832);
       ctx.fill();
+    }
+
+    if (hatSpec && santaHatReady && santaHatImg) {
+      let targetAngle = hatSpec.baseTilt;
+      if (!reduced) {
+        // Brisa navideña muy sutil
+        targetAngle += Math.sin(now * 0.0014) * 0.018;
+        // Reacción elástica suave cuando el puntero pasa cerca del gorro
+        const hdx = px - hatSpec.pivotX;
+        const hdy = py - (hatSpec.pivotY - hatSpec.h * 0.25);
+        const hDist = Math.hypot(hdx, hdy);
+        const hatRange = Math.max(r * 1.35, hatSpec.w * 0.9);
+        if (hDist < hatRange) {
+          const pull = (1 - hDist / hatRange) * 0.11;
+          targetAngle += hdx >= 0 ? -pull : pull;
+        }
+        hatVel = (hatVel + (targetAngle - hatAngle) * 0.08) * 0.82;
+        hatAngle += hatVel;
+        if (Math.abs(hatVel) > 0.0005 || Math.abs(targetAngle - hatAngle) > 0.001) {
+          moving = true;
+        }
+      } else {
+        hatAngle = hatSpec.baseTilt;
+      }
+
+      ctx.save();
+      ctx.translate(hatSpec.pivotX, hatSpec.pivotY);
+      ctx.rotate(hatAngle);
+      ctx.drawImage(
+        santaHatImg,
+        -hatSpec.w * hatSpec.anchorX,
+        -hatSpec.h * hatSpec.anchorY,
+        hatSpec.w,
+        hatSpec.h
+      );
+      ctx.restore();
     }
 
     if (flakes.length > 0) {

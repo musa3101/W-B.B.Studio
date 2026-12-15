@@ -371,7 +371,7 @@
   }
 
   .hwf-rule {
-    padding: 12px var(--gutter, 20px) 0;
+    padding: 12px 10px 0 var(--gutter, 20px);
   }
 
   .hwf-rule-inner {
@@ -379,6 +379,11 @@
     padding-top: 6px;
     font-size: 0.75rem;
     letter-spacing: 0.1em;
+  }
+
+  .hwf-up {
+    padding-right: 0;
+    text-align: right;
   }
 }
 
@@ -474,6 +479,34 @@
   .hwf-rule-inner {
     border-top: 0;
     padding-top: 8px;
+  }
+}
+
+/* Temporada de Navidad (.hwf-christmas): baja ligeramente el wordmark para dar aire al gorro sin mover los créditos */
+.hwf-root.hwf-christmas {
+  height: clamp(540px, 64svh, 636px);
+}
+
+@media (max-width: 679px) {
+  .hwf-root.hwf-christmas {
+    height: 742px;
+    min-height: 742px;
+  }
+}
+
+@media (min-width: 680px) and (max-width: 1023px) {
+  .hwf-root.hwf-christmas {
+    height: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hwf-root.hwf-christmas {
+    height: clamp(768px, 88svh, 872px);
+  }
+
+  .hwf-root.hwf-christmas .hwf-rule {
+    padding-top: clamp(12px, 1.5vw, 18px);
   }
 }
 
