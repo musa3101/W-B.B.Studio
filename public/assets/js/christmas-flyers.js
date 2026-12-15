@@ -10,7 +10,7 @@
   'use strict';
 
   var STORAGE_KEY = 'bbs_xmas_2026_dismissed';
-  var TRIGGER_DELAY_MS = 3800;
+  var TRIGGER_DELAY_MS = 3000;
   var FLYER1_DURATION_MS = 3800;
   var FLYER2_AUTOCLOSE_MS = 60000;
 
@@ -430,14 +430,16 @@
     var heroEl = document.getElementById('inicio');
     if (!heroEl) return false;
     var rect = heroEl.getBoundingClientRect();
-    return rect.bottom > window.innerHeight * 0.45;
+    // Solo se considera en Hero si el Hero ocupa más del 82% de la pantalla
+    return rect.bottom > window.innerHeight * 0.82;
   }
 
   function hasReachedAboutOrBeyond() {
     var aboutEl = document.getElementById('sobre-nosotros');
     if (!aboutEl) return false;
     var rect = aboutEl.getBoundingClientRect();
-    return rect.top <= window.innerHeight * 0.85;
+    // Arranca el contador en cuanto Sobre nosotros asoma en pantalla
+    return rect.top <= window.innerHeight * 0.82;
   }
 
   function scheduleTrigger() {
