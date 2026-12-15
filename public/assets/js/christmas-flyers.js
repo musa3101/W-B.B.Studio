@@ -96,6 +96,8 @@
     currentSlide: 0,
     triggered: false,
     overrideLang: null,
+    savedScrollY: 0,
+    scrollLocked: false,
     triggerTimer: null,
     slideTimer: null,
     autoCloseTimer: null,
@@ -103,6 +105,34 @@
     inHero: true,
     el: {}
   };
+
+  function lockBackgroundScroll() {
+    if (state.scrollLocked) return;
+    state.savedScrollY = window.scrollY || window.pageYOffset || 0;
+    var scrollbarW = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    document.documentElement.classList.add('bbs-xmas-scroll-lock');
+    document.body.style.top = '-' + state.savedScrollY + 'px';
+    if (scrollbarW > 0) {
+      document.body.style.paddingRight = scrollbarW + 'px';
+    }
+    state.scrollLocked = true;
+  }
+
+  function unlockBackgroundScroll() {
+    if (!state.scrollLocked) return;
+    var y = state.savedScrollY;
+    var html = document.documentElement;
+    var prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    html.classList.remove('bbs-xmas-scroll-lock');
+    document.body.style.top = '';
+    document.body.style.paddingRight = '';
+    window.scrollTo(0, y);
+    requestAnimationFrame(function () {
+      html.style.scrollBehavior = prevBehavior;
+    });
+    state.scrollLocked = false;
+  }
 
   function getLogoUrl() {
     return window.__BBS_XMAS_LOGO_URL__ || '/assets/img/opt/blessed/logo-blessed-256w.webp';
@@ -273,6 +303,14 @@
       }
     });
 
+    overlay.addEventListener('touchmove', function (ev) {
+      if (!state.isOpen) return;
+      var slide = ev.target && ev.target.closest ? ev.target.closest('.bbs-xmas-slide') : null;
+      if (!slide || slide.scrollHeight <= slide.clientHeight + 1) {
+        ev.preventDefault();
+      }
+    }, { passive: false });
+
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && state.isOpen) {
         closeFlyers(true);
@@ -359,6 +397,7 @@
     state.el.overlay.setAttribute('aria-hidden', 'false');
     state.isOpen = true;
     state.triggered = true;
+    lockBackgroundScroll();
 
     restartCloseIconAnimation();
     goToSlide(typeof startIndex === 'number' ? startIndex : 0);
@@ -378,6 +417,7 @@
     state.el.overlay.classList.add('is-closing');
     state.el.overlay.classList.remove('is-open');
     state.el.overlay.setAttribute('aria-hidden', 'true');
+    unlockBackgroundScroll();
 
     setTimeout(function () {
       if (!state.isOpen && state.el.overlay) {
