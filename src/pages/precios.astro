@@ -98,6 +98,13 @@
       paint-order: stroke fill;
       filter: drop-shadow(0 2px 6px rgba(10, 9, 9, 0.14));
     }
+    @media (max-width: 639px) {
+      .precios-page-sheet .precios-poster-word {
+        transform: translateX(10%) scaleY(1.04);
+        font-size: clamp(2.05rem, 6.8vw, 2.75rem);
+        letter-spacing: 0.18em;
+      }
+    }
     .precios-page-sheet .precios-item-sub {
       font-family: 'Sentient', var(--font-display, Georgia, serif);
       font-size: 0.9rem;
@@ -361,7 +368,7 @@
     <div class="precios-poster">
       <div class="precios-poster-body">
               <div class="precios-group">
-                <h3 id="carta-servicios-titulo" class="precios-group-title" data-i18n="prices.popularTitle">Servicios más populares</h3>
+                <h2 id="carta-servicios-titulo" class="precios-group-title" data-i18n="prices.popularTitle">Servicios más populares</h2>
                 <ul class="precios-list">
                   <li class="precios-item">
                     <div class="precios-item-main">

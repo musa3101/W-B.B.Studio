@@ -32,13 +32,13 @@ export const NEGOCIO: DatosNegocio = {
   marca: 'Blessed Barber Studio',
   siglas: 'B.B.Studio',
   dominio: 'https://bbstudio-y35.pages.dev',
-  direccion: 'Carrer Miquel Marquès, 12',
+  direccion: 'Calle Miquel Marquès, 12C',
   codigoPostal: '07005',
   ciudad: 'Palma de Mallorca',
   horario: 'L–S 10:00–20:00',
   fiscal: {
-    razonSocial: '[Pendiente: Razón social]',
-    nif: '[Pendiente: NIF]',
+    razonSocial: 'Gustavo Coyo Quiñonez',
+    nif: 'Y1300984A',
   },
   rutas: {
     inicio: '/',

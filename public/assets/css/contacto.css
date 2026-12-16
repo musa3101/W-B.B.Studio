@@ -176,6 +176,13 @@
   }
 }
 
+@media (max-width: 420px) {
+  .dir-value a[href^="mailto:"] {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+}
+
 .dir-label {
   font-family: var(--font-accent);
   font-size: 0.72rem;
