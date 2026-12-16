@@ -772,7 +772,7 @@
       </button>
 
       <!-- Sub-desplegable: Escoge tu barbero -->
-      <div id="apple-barber-step" class="apple-step-panel" aria-hidden="true">
+      <div id="apple-barber-step" class="apple-step-panel" aria-hidden="true" inert>
         <div class="apple-step-panel-inner">
           <div class="apple-barber-wrap">
             <h3 class="apple-barber-title" data-i18n="booking.chooseBarber">Escoge tu barbero</h3>
@@ -821,7 +821,7 @@
       </button>
 
       <!-- Sub-desplegable Booksy: Escoge tu barbero -->
-      <div id="apple-booksy-step" class="apple-step-panel" aria-hidden="true">
+      <div id="apple-booksy-step" class="apple-step-panel" aria-hidden="true" inert>
         <div class="apple-step-panel-inner">
           <div class="apple-barber-wrap">
             <h3 class="apple-barber-title" data-i18n="booking.chooseBarber">Escoge tu barbero</h3>
@@ -905,6 +905,7 @@
       const setOpen = (pair, open) => {
         pair.panel.classList.toggle("is-open", open);
         pair.panel.setAttribute("aria-hidden", String(!open));
+        pair.panel.inert = !open;
         pair.btn.classList.toggle("is-selected", open);
         pair.btn.setAttribute("aria-expanded", String(open));
       };
