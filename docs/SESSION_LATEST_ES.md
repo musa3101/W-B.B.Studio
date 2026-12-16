@@ -1,4 +1,4 @@
-# Resumen de la última sesión — 15/12/2026 (Campaña Navideña + Linktree Gustavo + Venta cerrada)
+# Resumen de la última sesión — 16/12/2026 (Datos fiscales + Legales ES/EN/DE + Auditoría Media/Baja + Producción)
 
 **Proyecto:** Web oficial de **Blessed Barber Studio** (barbería de Gustavo, Palma de Mallorca), hecha con **Astro** (web estática, `11` páginas).
 **Carpeta oficial:** `/Users/musa/Documents/W-B.B.Studio` (rama `dev` para trabajo, `main` para producción).
@@ -7,44 +7,39 @@
 
 ---
 
-## Qué se ha hecho hoy (15/12/2026)
-1. **Campaña de Flyers Navideños de diciembre 2026 (`ES / EN / DE`):**
-   - Prototipado y verificado primero en `Borrador/CHRIMAS SESION/` con Playwright en móvil (`360px`, `390px`), tablet (`768px`) y ordenador (`1440px`).
-   - **Flyer 1 (*Felices Fiestas / Happy Holidays / Frohe Festtage*):** fusiona los *barber poles* horizontales con el árbol de bigotes + bola roja, rama de pino con bayas, logotipo sin fondo y firma de Blessed Barber Studio, con borde azul de marca.
-   - **Flyer 2 (*Reservas de Navidad / Holiday Bookings / Weihnachtstermine*):** cartel en papel pergamino cálido con pino y herramientas integradas en `multiply`, aviso del suplemento festivo de **+3 €** del **18 al 31** de diciembre, botón **Reservar ahora →** directo a `/reservar`, botón `×` animado del menú móvil y auto-desactivación automática el **1 de enero de 2027**.
-   - **Comportamiento:** oculto en el Hero (`#inicio`), aparece exactamente **3 segundos** después de entrar en `#sobre-nosotros`, congela el scroll del fondo (`html.bbs-xmas-scroll-lock`) mientras está abierto y al cerrarlo conserva la posición exacta (`scrollY`) sin saltar arriba.
-2. **Gorro de Navidad en todos los footers (11 páginas — otro chat):**
-   - Nuevo SVG editorial `public/assets/img/santa-hat.svg`.
-   - `public/assets/js/footer.js`: gorro animado sobre la «o» de `B.B.Studio` activo del **15 de noviembre al 15 de enero** (`isChristmasSeason()`).
-   - `public/assets/css/footer.css`: ajuste de altura navideña (`.hwf-root.hwf-christmas`) y alineación derecha de `VOLVER ARRIBA ↑` en móvil, con cache-buster `?v=20261215b` en las `11` páginas.
-3. **Botón «Mis enlaces» (Linktree) en la tarjeta de Gustavo (`/equipo` — otro chat):**
-   - Sustituido el botón circular de Instagram en `src/pages/equipo.astro` por `https://linktr.ee/blessedbarberstudio` manteniendo «Reservar cita» a la derecha, con traducciones `team.b1.linksRing`, `team.b1.linksAria` y `team.b1.linksTitle` en `ES / EN / DE`.
+## Qué se ha hecho hoy (16/12/2026)
+1. **Datos fiscales de autónomo y textos legales (`ES / EN / DE`):**
+   - Actualizado `src/data/negocio.ts` con los datos reales de autónomo de Gustavo: **Gustavo Coyo Quiñonez**, **NIF/NIE: `Y1300984A`**, dirección **Calle Miquel Marquès, 12C**.
+   - Actualizados `src/pages/aviso-legal.astro` y `src/pages/privacidad.astro` eliminando todos los `[Pendiente]` y referencias de empresa/Registro Mercantil, incorporando las 6 secciones limpias de Aviso Legal.
+   - Traducido y sincronizado en **Español, Inglés y Alemán** (`421` claves en paridad exacta) en `public/assets/js/i18n/{es,en,de}.js`.
+2. **Retoques de auditoría (Rendimiento, Accesibilidad, Responsive y Seguridad):**
+   - **Rendimiento:** eliminado el `preload` de `comico-400.woff2` (`296 KB`) en `index.astro`, activado `hero-bn.webm` como primera fuente del vídeo Hero y añadidos `poster` WebP (`sobre-nosotros-02-poster.webp` y `sobre-nosotros-05-poster.webp`) a los `4` clips `<video>` de «Sobre nosotros».
+   - **Accesibilidad:** corregido `#carta-servicios-titulo` de `h3` a `h2` en `src/pages/precios.astro` (sin cambio visual) y añadido `inert` sincronizado a los paneles cerrados del acordeón en `src/pages/reservar.astro`.
+   - **Responsive:** ajustado el email en `360×800` (`public/assets/css/contacto.css`) para que entre en `1` sola línea y ajustada la marca de agua `SERVICIOS` en `/precios/` móvil.
+   - **Seguridad e higiene:** creado `public/_headers` (cabeceras de seguridad) y eliminados `.DS_Store` de `public/assets/`.
+3. **Verificación:** `npm run build` OK (`11` páginas) y auditoría con **Playwright CLI** (`0` errores JS/red, `0` overflows).
 
-### Mini-merges a producción (`main`) realizados en esta sesión
-- `2026-12-15 19:13` · `9ffe193` — `feat(christmas): add Dec 2026 promo flyers (ES/EN/DE), seasonal footer Santa hat and Gustavo Linktree` (push a `origin/main`).
-- `2026-12-15 19:16` · `dc17f16` — `fix(christmas): freeze background scroll while promo flyers are open without losing scroll position` (push a `origin/main`).
-- `2026-12-15 19:26` · `33dfb72` — `fix(christmas): trigger promo flyer exactly 3s after entering Sobre nosotros` (push a `origin/main`).
+### Mini-merge a producción (`main`) realizado en esta sesión
+- `2026-12-16 13:23` · `7c22ac3` (desde `1a24060` en `dev`) — `feat(legal,perf): add sole-proprietor fiscal/legal data (ES/EN/DE), audit perf/a11y/responsive fixes, video posters and security headers` (push a `origin/main`).
 
 ---
 
 ## Archivos modificados hoy
-- **Nuevos (Navidad):** `public/assets/css/christmas-flyers.css`, `public/assets/js/christmas-flyers.js`, `public/assets/img/opt/blessed/xmas-poles.webp`, `public/assets/img/opt/blessed/xmas-pine-tools.webp`, `public/assets/img/santa-hat.svg`
-- **Estilos y JS:** `public/assets/css/footer.css`, `public/assets/js/footer.js`, `public/assets/js/i18n/{es,en,de}.js`
-- **Páginas Astro:** `src/pages/index.astro`, `src/pages/equipo.astro` y las otras `9` páginas `.astro` (cache-buster footer `?v=20261215b`)
+- **Datos y páginas Astro:** `src/data/negocio.ts`, `src/pages/aviso-legal.astro`, `src/pages/privacidad.astro`, `src/pages/index.astro`, `src/pages/precios.astro`, `src/pages/reservar.astro`
+- **Estilos y traducciones:** `public/assets/css/contacto.css`, `public/assets/js/i18n/{es,en,de}.js`
+- **Nuevos:** `public/_headers`, `public/assets/img/opt/blessed/sobre-nosotros-02-poster.webp`, `public/assets/img/opt/blessed/sobre-nosotros-05-poster.webp`
 - **Documentación:** `docs/SESSION_LATEST_ES.md`, `docs/ROADMAP.md`
 
 ## Problemas solucionados
-- Evitado que el flyer aparezca en el Hero o tarde hasta el footer: disparo afinado a **3 s exactos** al asomar `#sobre-nosotros`.
-- Bloqueado el scroll de fondo en móvil (iOS Safari) y ordenador mientras el flyer está abierto, restaurando el `scrollY` exacto al cerrar.
-- Imágenes navideñas convertidas a WebP ligero (`17 KB` y `30 KB`).
+- Eliminados todos los placeholders fiscales pendientes en textos legales en los 3 idiomas.
+- Evitado el corte del email en pantallas `360px` y el recorte de `SERVICIOS` en `/precios/` móvil.
+- Evitado el foco con `Tab` en paneles cerrados de `/reservar/` y los cuadros negros iniciales en los vídeos de «Sobre nosotros».
 
 ## Qué queda pendiente
-- **Proyecto vendido (reunión del 15/12 aprobada):** últimos retoques finales y puesta en producción definitiva.
-- **Dominio propio + Migración a GitHub Pages 24/7** (Cloudflare Solo DNS / Nube Gris, `CNAME`, `.github/workflows/deploy.yml`, actualizar `canonical`, `og:*`, JSON-LD y legales).
-- **Datos fiscales** (`NIF` y `Razón social`) de Gustavo en `src/data/negocio.ts`, legales e `i18n`.
-- **Auditoría — Prioridad Media/Baja (opcional):** `public/_headers`, email en `360px`, marca de agua `SERVICIOS` en `/precios/` móvil, `hidden` en paneles cerrados de `/reservar/` y detalles de accesibilidad Lighthouse.
+- **Dominio propio (`blessedbarberstudio12.com`) + Migración a GitHub Pages 24/7** (Cloudflare en Solo DNS / Nube Gris, `CNAME`, `.github/workflows/deploy.yml`, actualizar `canonical`, `og:url`, JSON-LD y `src/data/negocio.ts`).
+- **Detalles menores opcionales:** revisar en Lighthouse los últimos micro-ajustes de accesibilidad (contraste del preloader y `aria-label` del selector de idioma y CTAs de Gustavo).
+- **Futuro:** conectar el backend de **Next Tool** en `src/lib/content.ts`.
 
 ## Recomendado para la próxima sesión
-1. Aplicar los **últimos retoques** tras la aprobación del cliente.
-2. Conectar el **dominio propio** y completar datos fiscales de Gustavo (y migrar a GitHub Pages 24/7 si aplica).
-3. Subir la versión final a producción (`main`).
+1. Conectar el **dominio propio (`blessedbarberstudio12.com`)** y migrar a **GitHub Pages 24/7** (con Cloudflare en Solo DNS / Nube Gris).
+2. Comprobar en móvil en producción los `poster` de «Sobre nosotros» y ajustar si hace falta.
