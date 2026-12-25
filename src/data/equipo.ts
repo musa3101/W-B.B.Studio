@@ -45,6 +45,7 @@ export const EQUIPO: Barbero[] = [
       'Coloración y tintes',
       'Permanente',
     ],
+    instagram: 'https://www.instagram.com/teo_barber.shop.7',
     reservarUrl: '/reservar',
   },
 ];
