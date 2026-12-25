@@ -1,4 +1,4 @@
-# Resumen de la última sesión — 19–20/12/2026 (Planificación de dominio propio y migración a GitHub Pages)
+# Resumen de la última sesión — 25/12/2026 (Equipo: Teo Peñaloza + Especialidades Gustavo + Producción)
 
 **Proyecto:** Web oficial de **Blessed Barber Studio** (barbería de Gustavo, Palma de Mallorca), hecha con **Astro** (`11` páginas estáticas).
 **Carpeta oficial:** `/Users/musa/Documents/W-B.B.Studio` (rama `dev` para trabajo, `main` para producción).
@@ -7,30 +7,43 @@
 
 ---
 
-## Qué se ha hecho hoy (19–20/12/2026)
-1. **Planificación de migración a dominio propio (`.com`) + GitHub Pages 24/7:**
-   - Revisión del estado actual de configuración (`astro.config.mjs`, `src/data/negocio.ts`, URLs hardcodeadas en `src/pages/equipo/gustavo.astro` y `src/pages/equipo/gustavo/reservar.astro`, ausencia aún de `public/CNAME` y `.github/workflows/deploy.yml`).
-   - Confirmación técnica de que comprar el `.com` manteniendo Cloudflare Pages o el proxy de Cloudflare (nube naranja) seguiría sufriendo los bloqueos de LaLiga en días de partido; es necesario alojar en **GitHub Pages** y usar Cloudflare solo como DNS en **Solo DNS (nube gris)**.
-   - Comparativa de registradores para el `.com` sin permanencias ni subidas trampa (Cloudflare Registrar ~$11,17/año directo, Spaceship ~$9,48 alta / ~$10,68 renovación, Porkbun ~$11,81/año).
-2. **Sin cambios de código:** se pospone la preparación de archivos de GitHub Pages hasta comprar el dominio definitivo.
+## Qué se ha hecho hoy (25/12/2026)
+1. **Reemplazo de Deiby Gómez por Teo Peñaloza:**
+   - Actualizada la ficha 2 en `src/pages/equipo.astro` y `src/data/equipo.ts` con **Teo Peñaloza** (eliminadas `deiby-480w.webp` y `deiby-900w.webp`, `0` referencias restantes en `src/` y `public/`).
+   - Añadido placeholder CSS puro `TP` (`.tmc-photo-placeholder`) con degradado oscuro y trazo rosa `#EE7BB0` sin peticiones extra, listo para sustituir por su foto cuando la envíe.
+   - Desactivado temporalmente el aro de Instagram (`is-disabled`, `aria-disabled="true"`, `INSTAGRAM · PRÓXIMAMENTE ·` en ES/EN/DE).
+   - Configuradas 5 especialidades animadas (LayeredText): `CORTE CLÁSICO`, `CORTE MUJER`, `MECHAS`, `COLORACIÓN`, `PERMANENTE` + bio en **ES / EN / DE**.
+2. **Especialidades animadas para Gustavo Quiñónez y layout unificado:**
+   - Añadido el mismo bloque **LayeredText** a Gustavo en `src/pages/equipo.astro` (`CORTES`, `COLORACIÓN`, `CEJAS`, `PERMANENTE`, `ASESORÍA` en ES/EN/DE), manteniendo su foto (`fetchpriority="high"`) y bio intactas.
+   - Generalizado el layout de **3 columnas en escritorio (`>= 1401px`)** en `public/assets/css/sobre.css` y la animación JS en `public/assets/js/equipo.js` para ambas fichas.
+3. **Reservas (`/reservar`) y traducciones (`ES / EN / DE`):**
+   - En `src/pages/reservar.astro`, renombrada la tarjeta Setmore a **Teo Peñaloza** (`https://blessedbarberpalma.setmore.com/team/dScUTz2WI0rnIGGHDjkTJr5L9fe6Ahhl`) y eliminada la tarjeta de Deiby en **Booksy** (queda solo Gustavo Quiñónez).
+   - Actualizados metadatos, JSON-LD y textos en `index.astro`, `app.astro`, `precios.astro` y `public/assets/js/i18n/{es,en,de}.js` (`427` claves en paridad exacta).
+4. **Verificación y despliegue:**
+   - `npm run build` OK (`11` páginas).
+   - Auditoría con Playwright en `6` viewports (`360×800` a `1920×1080`) y `3` idiomas (`ES/EN/DE`) + auditoría fast-mobile/a11y: `0` overflows, `0` errores de consola/red, targets táctiles `>= 44px`.
 
-### Mini-merges a producción (`main`) realizados en esta sesión
-- Ninguno en esta sesión (último mini-merge en producción: `16/12/2026` · `7c22ac3` / `docs: 16/12`).
+### Mini-merge a producción (`main`) realizado en esta sesión
+- `2026-12-25 20:12` · `ebde140` — `feat(team): replace Deiby with Teo Penaloza and add LayeredText specialties to Gustavo` (push a `origin/main`).
 
 ---
 
 ## Archivos modificados hoy
+- **Páginas Astro:** `src/pages/equipo.astro`, `src/pages/reservar.astro`, `src/pages/index.astro`, `src/pages/app.astro`, `src/pages/precios.astro`
+- **Datos:** `src/data/equipo.ts`
+- **Estilos y JS:** `public/assets/css/sobre.css`, `public/assets/js/equipo.js`, `public/assets/js/i18n/{es,en,de}.js`
+- **Eliminados:** `public/assets/img/opt/blessed/deiby-480w.webp`, `public/assets/img/opt/blessed/deiby-900w.webp`
 - **Documentación:** `docs/SESSION_LATEST_ES.md`, `docs/ROADMAP.md`
-- **Código:** ninguno (sesión de planificación).
 
 ## Problemas solucionados
-- Aclarada la estrategia definitiva para evitar bloqueos de LaLiga al comprar el dominio `.com` y la mejor opción de registrador antes de la compra.
+- Actualizada toda la web tras la salida de Deiby y la incorporación de Teo Peñaloza sin romper el rendimiento móvil ni el layout responsive en ningún idioma.
 
 ## Qué queda pendiente
-- **Comprar dominio propio definitivo** (ej. `blessedbarberstudio12.com`) + **Migración a GitHub Pages 24/7** (Cloudflare en Solo DNS / Nube Gris, `public/CNAME`, `.github/workflows/deploy.yml`, `site` en `astro.config.mjs`, actualizar `src/data/negocio.ts`, `canonical`, `og:url` y JSON-LD).
-- **Detalles menores opcionales:** revisar en Lighthouse los últimos micro-ajustes de accesibilidad (contraste del preloader y `aria-label` del selector de idioma y CTAs de Gustavo) y comprobar en móvil en producción los `poster` de «Sobre nosotros».
+- **Foto e Instagram de Teo Peñaloza:** sustituir el placeholder `TP` por su `<picture>` WebP/AVIF y activar el enlace de Instagram cuando te pase los datos.
+- **Comprar dominio propio definitivo (`.com`) + Migración a GitHub Pages 24/7** (Cloudflare en Solo DNS / Nube Gris, `public/CNAME`, `.github/workflows/deploy.yml`, `site` en `astro.config.mjs`, `src/data/negocio.ts`, `canonical`, `og:url` y JSON-LD).
+- **Detalles menores opcionales:** micro-ajustes de accesibilidad Lighthouse (contraste del preloader y `aria-label` del selector de idioma y CTAs de Gustavo) y comprobar en móvil en producción los `poster` de «Sobre nosotros».
 - **Futuro:** conectar el backend de **Next Tool** en `src/lib/content.ts`.
 
 ## Recomendado para la próxima sesión
-1. Una vez comprado el **dominio `.com` definitivo**, crear `public/CNAME` y `.github/workflows/deploy.yml`, actualizar `astro.config.mjs` y `src/data/negocio.ts` (más las URLs de `gustavo.astro` y `reservar.astro`) y activar **GitHub Pages** con DNS en **Solo DNS (nube gris)**.
-2. Comprobar en móvil en producción los `poster` de «Sobre nosotros» y, si procede, aplicar los micro-ajustes opcionales de accesibilidad Lighthouse.
+1. Si ya tienes la **foto o el Instagram de Teo Peñaloza**, actualizarlos en `src/pages/equipo.astro` y `src/data/equipo.ts`.
+2. Cuando compres el **dominio `.com` definitivo**, configurar **GitHub Pages 24/7** (con Cloudflare en Solo DNS / nube gris) y actualizar las URLs del dominio en el proyecto.
