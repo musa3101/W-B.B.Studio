@@ -13,10 +13,10 @@
 - [x] Auditoría completa (Funcional E2E, Responsive 55 pruebas, Lighthouse + Modern Web Guidance y Seguridad) + mejoras **P0** desplegadas (`8a82e38`).
 - [x] **Proyecto vendido** en reunión con el cliente (15/12/2026).
 - [x] **Datos fiscales de autónomo y textos legales (`ES / EN / DE`)** + mejoras de auditoría Media/Baja (`comico-400` preload, `hero-bn.webm`, `poster` WebP en «Sobre nosotros», `h3->h2`, `inert` en `/reservar/`, email `360px`, `SERVICIOS` móvil, `public/_headers`) desplegadas en `main` (`7c22ac3`).
-- [x] **Actualización de equipo (`25/12/2026`):** reemplazo de Deiby por **Teo Peñaloza** (placeholder `TP`, Instagram `PRÓXIMAMENTE`, Setmore propio, 5 especialidades animadas) y bloque **LayeredText** añadido a **Gustavo Quiñónez** en `ES / EN / DE`, desplegado en `main` (`ebde140`).
+- [x] **Actualización de equipo (`25/12/2026`):** reemplazo de Deiby por **Teo Peñaloza** (placeholder `TP`, Instagram `@teo_barber.shop.7` activo, Setmore propio, 5 especialidades animadas) y bloque **LayeredText** añadido a **Gustavo Quiñónez** en `ES / EN / DE`, desplegado en `main` (`ebde140`, `a415308`).
 
 ## Próximos pasos
-- [ ] **Teo Peñaloza:** añadir su foto real (AVIF/WebP) y activar su enlace de Instagram cuando los envíe.
+- [ ] **Teo Peñaloza:** añadir su foto real (AVIF/WebP) cuando la envíe.
 - [ ] **Al comprar el dominio:** Conectar dominio `.com` definitivo + migrar a **GitHub Pages 24/7** (anti-bloqueos LaLiga, Cloudflare en Solo DNS / Nube Gris, `public/CNAME`, `.github/workflows/deploy.yml`, `astro.config.mjs` y `src/data/negocio.ts`) + actualizar `canonical`/`og:url`/JSON-LD en las `11` páginas.
 - [ ] Micro-ajustes opcionales de accesibilidad Lighthouse (contraste del preloader y `aria-label` del selector de idioma y CTAs de Gustavo).
 - [ ] Integración futura con backend de **Next Tool** en `src/lib/content.ts`.

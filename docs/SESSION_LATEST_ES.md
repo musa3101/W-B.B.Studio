@@ -8,10 +8,10 @@
 ---
 
 ## Qué se ha hecho hoy (25/12/2026)
-1. **Reemplazo de Deiby Gómez por Teo Peñaloza:**
+1. **Reemplazo de Deiby Gómez por Teo Peñaloza + Instagram activo:**
    - Actualizada la ficha 2 en `src/pages/equipo.astro` y `src/data/equipo.ts` con **Teo Peñaloza** (eliminadas `deiby-480w.webp` y `deiby-900w.webp`, `0` referencias restantes en `src/` y `public/`).
    - Añadido placeholder CSS puro `TP` (`.tmc-photo-placeholder`) con degradado oscuro y trazo rosa `#EE7BB0` sin peticiones extra, listo para sustituir por su foto cuando la envíe.
-   - Desactivado temporalmente el aro de Instagram (`is-disabled`, `aria-disabled="true"`, `INSTAGRAM · PRÓXIMAMENTE ·` en ES/EN/DE).
+   - Activado el aro de Instagram de Teo apuntando a `https://www.instagram.com/teo_barber.shop.7` en `src/pages/equipo.astro`, `src/data/equipo.ts` y `public/assets/js/i18n/{es,en,de}.js`.
    - Configuradas 5 especialidades animadas (LayeredText): `CORTE CLÁSICO`, `CORTE MUJER`, `MECHAS`, `COLORACIÓN`, `PERMANENTE` + bio en **ES / EN / DE**.
 2. **Especialidades animadas para Gustavo Quiñónez y layout unificado:**
    - Añadido el mismo bloque **LayeredText** a Gustavo en `src/pages/equipo.astro` (`CORTES`, `COLORACIÓN`, `CEJAS`, `PERMANENTE`, `ASESORÍA` en ES/EN/DE), manteniendo su foto (`fetchpriority="high"`) y bio intactas.
@@ -23,8 +23,9 @@
    - `npm run build` OK (`11` páginas).
    - Auditoría con Playwright en `6` viewports (`360×800` a `1920×1080`) y `3` idiomas (`ES/EN/DE`) + auditoría fast-mobile/a11y: `0` overflows, `0` errores de consola/red, targets táctiles `>= 44px`.
 
-### Mini-merge a producción (`main`) realizado en esta sesión
+### Mini-merges a producción (`main`) realizados en esta sesión
 - `2026-12-25 20:12` · `ebde140` — `feat(team): replace Deiby with Teo Penaloza and add LayeredText specialties to Gustavo` (push a `origin/main`).
+- `2026-12-25 20:50` · `a415308` — `feat(team): enable Teo Penaloza Instagram link` (`@teo_barber.shop.7`, push a `origin/main`).
 
 ---
 
@@ -39,11 +40,11 @@
 - Actualizada toda la web tras la salida de Deiby y la incorporación de Teo Peñaloza sin romper el rendimiento móvil ni el layout responsive en ningún idioma.
 
 ## Qué queda pendiente
-- **Foto e Instagram de Teo Peñaloza:** sustituir el placeholder `TP` por su `<picture>` WebP/AVIF y activar el enlace de Instagram cuando te pase los datos.
+- **Foto de Teo Peñaloza:** sustituir el placeholder `TP` por su `<picture>` WebP/AVIF cuando te la envíe.
 - **Comprar dominio propio definitivo (`.com`) + Migración a GitHub Pages 24/7** (Cloudflare en Solo DNS / Nube Gris, `public/CNAME`, `.github/workflows/deploy.yml`, `site` en `astro.config.mjs`, `src/data/negocio.ts`, `canonical`, `og:url` y JSON-LD).
 - **Detalles menores opcionales:** micro-ajustes de accesibilidad Lighthouse (contraste del preloader y `aria-label` del selector de idioma y CTAs de Gustavo) y comprobar en móvil en producción los `poster` de «Sobre nosotros».
 - **Futuro:** conectar el backend de **Next Tool** en `src/lib/content.ts`.
 
 ## Recomendado para la próxima sesión
-1. Si ya tienes la **foto o el Instagram de Teo Peñaloza**, actualizarlos en `src/pages/equipo.astro` y `src/data/equipo.ts`.
+1. Si ya tienes la **foto de Teo Peñaloza**, añadirla en `src/pages/equipo.astro` y `src/data/equipo.ts`.
 2. Cuando compres el **dominio `.com` definitivo**, configurar **GitHub Pages 24/7** (con Cloudflare en Solo DNS / nube gris) y actualizar las URLs del dominio en el proyecto.
