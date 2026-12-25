@@ -150,9 +150,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   startAuto();
 
-  // LayeredText isométrico en especialidades de Deiby (hover en PC, tap + pulso automático en móvil)
-  const layeredEl = document.getElementById('deiby-layered-text');
-  if (layeredEl) {
+  // LayeredText isométrico en especialidades de los barberos (hover en PC, tap + pulso automático en móvil)
+  document.querySelectorAll('.tmc-layered-text').forEach((layeredEl) => {
+    const slideEl = layeredEl.closest('.tmc-slide');
+    const slideIdx = slideEl ? Number(slideEl.dataset.slide) : -1;
     let isHoveringLayered = false;
 
     const toggleLayered = (force) => {
@@ -181,10 +182,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!reducedMotion) {
       window.setInterval(() => {
-        if (!isHoveringLayered && current === 1) {
+        if (!isHoveringLayered && current === slideIdx) {
           toggleLayered();
         }
       }, 2600);
     }
-  }
+  });
 });
