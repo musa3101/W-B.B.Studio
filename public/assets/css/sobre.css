@@ -584,6 +584,29 @@
   transform: scale(1.05);
 }
 
+/* Placeholder fotográfico con iniciales para barbero sin retrato aún */
+.tmc-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #111 0%, #1c1c1c 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%);
+}
+
+.tmc-photo-placeholder span {
+  font-family: var(--font-display, 'Clash Grotesk', sans-serif);
+  font-size: clamp(4.5rem, 11vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1.5px #EE7BB0;
+  paint-order: stroke fill;
+  user-select: none;
+}
+
 /* Placeholder editorial oscuro para próxima incorporación (Coming Soon) */
 .tmc-placeholder-card {
   position: relative;
@@ -739,14 +762,22 @@
   outline-offset: 4px;
 }
 
-.tmc-circle-cta--disabled {
-  cursor: default;
+.tmc-circle-cta--disabled,
+.tmc-circle-cta.is-disabled {
   opacity: 0.42;
+  cursor: not-allowed;
   pointer-events: none;
+  filter: grayscale(1);
 }
 
-.tmc-circle-cta--disabled .tmc-circle-ring {
+.tmc-circle-cta--disabled .tmc-circle-ring,
+.tmc-circle-cta.is-disabled .tmc-circle-ring {
   animation: none;
+}
+
+.tmc-circle-cta.is-disabled:hover,
+.tmc-circle-cta.is-disabled:hover .tmc-circle-arrow {
+  transform: none;
 }
 
 /* Fila paralela de botones circulares (Instagram + Marca personal en ManuelCuts) */
@@ -1272,18 +1303,13 @@
   }
 }
 
-/* Ordenador (>= 1401px): Ficha de Deiby en 3 columnas equilibradas (Gustavo y móvil/iPad intactos) */
+/* Ordenador (>= 1401px): Fichas de barberos en 3 columnas equilibradas (móvil/iPad intactos) */
 @media (min-width: 1401px) {
   .equipo-shell {
     max-width: 1180px;
   }
 
-  .tmc-slide[data-slide="0"] {
-    max-width: 960px;
-    margin-inline: auto;
-  }
-
-  .tmc-slide[data-slide="1"] .tmc-body {
+  .tmc-slide .tmc-body {
     display: grid;
     grid-template-columns: 360px minmax(300px, 1fr) minmax(290px, 340px);
     grid-template-rows: auto auto 1fr;
@@ -1291,17 +1317,17 @@
     align-items: start;
   }
 
-  .tmc-slide[data-slide="1"] .tmc-info,
-  .tmc-slide[data-slide="1"] .tmc-details {
+  .tmc-slide .tmc-info,
+  .tmc-slide .tmc-details {
     display: contents;
   }
 
-  .tmc-slide[data-slide="1"] .tmc-media {
+  .tmc-slide .tmc-media {
     grid-column: 1;
     grid-row: 1 / 4;
   }
 
-  .tmc-slide[data-slide="1"] .tmc-name {
+  .tmc-slide .tmc-name {
     grid-column: 2;
     grid-row: 1;
     margin-left: -72px;
@@ -1310,19 +1336,19 @@
     margin-bottom: 20px;
   }
 
-  .tmc-slide[data-slide="1"] .tmc-bio-group {
+  .tmc-slide .tmc-bio-group {
     grid-column: 2;
     grid-row: 2;
     margin-bottom: 28px;
   }
 
-  .tmc-slide[data-slide="1"] .tmc-cta-row {
+  .tmc-slide .tmc-cta-row {
     grid-column: 2;
     grid-row: 3;
     align-self: start;
   }
 
-  .tmc-slide[data-slide="1"] .tmc-specialties {
+  .tmc-slide .tmc-specialties {
     grid-column: 3;
     grid-row: 1 / 4;
     border-top: 0;

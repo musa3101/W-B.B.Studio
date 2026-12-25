@@ -15,6 +15,6 @@
 - [x] **Datos fiscales de autónomo y textos legales (`ES / EN / DE`)** + mejoras de auditoría Media/Baja (`comico-400` preload, `hero-bn.webm`, `poster` WebP en «Sobre nosotros», `h3->h2`, `inert` en `/reservar/`, email `360px`, `SERVICIOS` móvil, `public/_headers`) desplegadas en `main` (`7c22ac3`).
 
 ## Próximos pasos
-- [ ] **Próxima sesión:** Conectar dominio propio (`blessedbarberstudio12.com`) + migrar a **GitHub Pages 24/7** (anti-bloqueos LaLiga, Cloudflare en Solo DNS / Nube Gris) + actualizar `canonical`/`og:url`/JSON-LD en las `11` páginas.
+- [ ] **Próxima sesión (al comprar el dominio):** Conectar dominio `.com` definitivo + migrar a **GitHub Pages 24/7** (anti-bloqueos LaLiga, Cloudflare en Solo DNS / Nube Gris, `public/CNAME`, `.github/workflows/deploy.yml`, `astro.config.mjs` y `src/data/negocio.ts`) + actualizar `canonical`/`og:url`/JSON-LD en las `11` páginas.
 - [ ] Micro-ajustes opcionales de accesibilidad Lighthouse (contraste del preloader y `aria-label` del selector de idioma y CTAs de Gustavo).
 - [ ] Integración futura con backend de **Next Tool** en `src/lib/content.ts`.
